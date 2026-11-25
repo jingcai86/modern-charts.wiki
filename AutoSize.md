@@ -75,6 +75,48 @@ Use this in an app with a JavaScript bundler. Change the container from 600 to 3
 
 All ten charts support `autoSize: true`, the HTML `auto-size` attribute, and the `chart.autoSize` property. The configuration value takes precedence over the HTML attribute. The library default is off. Give the host or its container a measurable CSS width and height.
 
+## How legends wrap on resize
+
+![At 600 px, three legend entries fit on one row. At 360 px, AutoSize on moves the third entry to a second row. With AutoSize off, the existing row scales with the SVG. Each label has two lines in all three views.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-legend.svg)
+
+**Entry wrapping** moves the swatch and label together. The default `legend.wrap: true` starts a new row for a top or bottom legend when the next entry and its gap exceed the available plot width after padding. A left or right legend starts a new column when entries exceed the available plot height after padding.
+
+**Label wrapping** breaks the text inside one entry. Set `legend.maxItemWidth` and use `label: { target: 'legend', overflow: 'wrap', maxLines: 2 }` to have Pretext measure the text and wrap it onto up to two lines. A width limit alone uses the default single-line ellipsis. With label wrapping enabled and `legend.wrap: false`, labels can use two lines and the entries stay on one row or column. The fixed text width limit stays the same after a resize. AutoSize redraws the legend using the new plot dimensions, so whole entries can move even when each label keeps the same line breaks.
+
+For the 600 → 360 px example, the plot narrows from 520 to 280 px. Subtract 12 px of legend padding on each side to get 496 and 256 px of usable width. With Arial at 12 px, these three wrapped labels produced entries 104, 122, and 116 px wide, including their swatches and swatch gaps. All three entries and two 14 px gaps need 370 px, so they fit on one row at 600 px. At 360 px with AutoSize on, the first two need 240 px and the third moves to a centered second row. With AutoSize off, the old single row stays in the SVG and scales with the rest of the drawing until the next redraw.
+
+Append this to the example's module script and start at 600 px. Narrow the container with the same button.
+
+```js
+const keys = [
+  'North America Enterprise Sales',
+  'Europe Commercial Sales',
+  'Asia Pacific Online Sales'
+];
+
+chart.config = {
+  ...chart.config,
+  keys,
+  data: [
+    { quarter: 'Q1', [keys[0]]: 40, [keys[1]]: 55, [keys[2]]: 68 },
+    { quarter: 'Q2', [keys[0]]: 53, [keys[1]]: 63, [keys[2]]: 75 }
+  ],
+  theme: { fontFamily: 'Arial' },
+  margin: { ...chart.config.margin, bottom: 112 },
+  layers: ['axes', 'bars', 'legends'],
+  legend: {
+    position: 'bottom',
+    wrap: true,
+    fontSize: 12,
+    maxItemWidth: 110,
+    padding: { top: 4, right: 12, bottom: 4, left: 12 }
+  },
+  label: { target: 'legend', overflow: 'wrap', maxLines: 2 }
+};
+```
+
+The layout reserves a baseline legend allowance. Give the legend's side enough margin for the rows or columns you expect at the smallest chart size. The two 32 px rows, 8 px row gap, and 8 px total vertical padding need an 80 px legend slot. The 112 px bottom margin also leaves 24 px for the X axis labels and an 8 px gap below the legend.
+
 ## How width and height are resolved
 
 The sizing order applies independently to each dimension. The first positive value wins.
