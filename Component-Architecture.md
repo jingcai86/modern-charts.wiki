@@ -4,6 +4,8 @@ Each chart extends `MCBaseChart`, which coordinates configuration, rendering lay
 
 The [core registry](https://github.com/jingcai86/modern-charts/blob/main/src/core/registry.ts), [base chart](https://github.com/jingcai86/modern-charts/blob/main/src/core/base-chart.ts), and [public types](https://github.com/jingcai86/modern-charts/blob/main/src/core/types.ts) are the source references for the APIs below.
 
+See the rendering, composition, and server-side boundaries in [Architecture Limits](Architecture-Limits).
+
 ## Shared rendering internals
 
 | Module | Responsibility |
