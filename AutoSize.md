@@ -1,46 +1,57 @@
 # AutoSize
 
-`autoSize` tells a chart to recalculate its geometry when its container changes size. This example starts with a 600 × 320 CSS box and narrows it to 360 × 320. The two bars represent Q1 = 50 and Q2 = 75.
+`autoSize` tells a chart to recalculate its geometry when its container changes size. Follow one grouped bar chart with three sales series across Q1 and Q2 as its container narrows from 600 to 360 px. The diagrams and runnable example follow the same chart and legend.
 
 ## The same chart with AutoSize on and off
 
-![Three views of the same Q1 and Q2 bar chart. Both modes start at 600 × 320. When narrowed to 360 × 320, AutoSize on redraws bars in a new 280 × 240 plot. AutoSize off fits the old geometry into the narrow box at 60% scale.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-comparison.svg)
+![The grouped sales bars and their legend at 600 px and after the container narrows to 360 px. With AutoSize on, the plot narrows and the legend goes from one row to two. With AutoSize off, the original chart and its one-row legend fit at 60% scale.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-comparison.svg?v=grouped-bars)
 
-| State | CSS box | SVG `viewBox` | Plot inside the margins |
-| --- | --- | --- | --- |
-| Before the resize, either mode | 600 × 320 | `0 0 600 320` | 520 × 240 |
-| After the resize, `autoSize: true` | 360 × 320 | `0 0 360 320` | 280 × 240 |
-| After the resize, `autoSize: false` | 360 × 320 | `0 0 600 320` | 520 × 240 in the saved SVG coordinates |
+| State | CSS box | SVG `viewBox` | Plot dimensions in SVG coordinates | Legend rows |
+| --- | --- | --- | --- | --- |
+| Before the resize, either mode | 600 × 320 | `0 0 600 320` | 520 × 184 | 1 |
+| After the resize, `autoSize: true` | 360 × 320 | `0 0 360 320` | 280 × 184 | 2 |
+| After the resize, `autoSize: false` | 360 × 320 | `0 0 600 320` | 520 × 184 | 1 |
 
-Both modes measure the host on the first render. With AutoSize on, `ResizeObserver` triggers a redraw after the width changes. With it off, the browser still fits the saved SVG into the new CSS box. The default SVG fit preserves the aspect ratio, so the old drawing scales to 60% and uses 360 × 192 pixels, centered with 64 pixels above and below it. Call `chart.resize()` to recalculate from the current box without turning on observation.
+Both modes measure the host on the first render. With AutoSize on, `ResizeObserver` triggers a redraw when a resolved dimension changes. With it off, the browser fits the last SVG drawing, including its legend, into the new CSS box. The default SVG fit preserves the aspect ratio. The drawing scales to 60% and takes up 360 × 192 px, with 64 px above and below. Call `chart.resize()` to recalculate from the current box in either mode.
 
 ## What the chart calculates first
 
-![Flowchart showing what starts the layout calculation. First or manual renders proceed directly. A container resize proceeds when AutoSize observes a changed dimension. The chart resolves dimensions, margins and the plot, then calculates scales and geometry before it draws the layers.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-flow.svg)
+![Flowchart from initial render, manual resize or an observed size change through SVG dimensions, margins, plot dimensions, scales, and bar geometry. The drawing stage lays out the axes and bars, measures the legend labels, packs the entries into rows, and draws the legend.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-flow.svg?v=grouped-bars)
 
-The chart uses the same calculation order on an initial render, a manual `resize()` call, and an observed resize that changes the resolved dimensions.
+The chart follows this order on each redraw. The bottom margin reserves the legend slot during sizing. The legend measures its text and packs the entries when the chart draws the legend layer.
 
-![Annotated 360 × 320 bar chart showing the four margins, a 280 × 240 plot starting at SVG (50, 24), the bottom X axis, left Y axis, and the Q1 bar geometry.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-anatomy.svg)
+![Annotated 360 × 320 SVG of the same grouped bar chart. The 280 × 184 plot starts at SVG (50, 24) and contains six bars. Two legend rows sit below the X axis in the labeled bottom margin.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-anatomy.svg?v=grouped-bars)
 
-The annotated chart uses the coordinates after the AutoSize redraw. Each bar is positioned relative to the plot's top left, then the plot is offset by its margins inside the SVG.
+1. **Resolve the outer size.** The example takes its width and height from the host, so its measured 360 × 320 size becomes the SVG `viewBox`.
+2. **Reserve margins and find the plot.** The margins are top 24, right 30, bottom 112, and left 50. The plot starts at SVG `(50, 24)` and measures `360 − 50 − 30 = 280` by `320 − 24 − 112 = 184`. The bottom margin leaves 24 units for the X axis, 80 for the legend slot, and 8 below it.
+3. **Calculate the X bands and bar widths.** With two quarters and `padding: 0.2`, the band scale uses inner padding 0.2 and outer padding 0.1. Its step is `280 ÷ (2 − 0.2 + 2 × 0.1) = 140`. The bands start at plot X coordinates 14 and 154, and each is `140 × 0.8 = 112` units wide. Three bars and two gaps of 2 units fit in each band, so a bar is `(112 − 2 × 2) ÷ 3 = 36` units wide. At 600 px the band width is 208 and the bar width is 68.
+4. **Calculate the Y scale and bar heights.** Values from 0 to 100 map to plot Y coordinates from 184 to 0. The bar top is `184 × (1 − value ÷ 100)`. The height is the distance from that top to Y = 184. For example, Q1's North America bar has value 50, so its top and height are both 92.
+5. **Draw the axes and bars.** The X axis sits at plot Y = 184 and its ticks mark the band centers at X = 70 and 210. The Y axis sits at plot X = 0, with ticks for 0, 50, and 100 at Y = 184, 92, and 0. The plot translation adds `(50, 24)` to each position. Q1's North America bar starts at SVG `(64, 116)`.
+6. **Measure, pack, and draw the legend.** The legend uses the new plot width to lay out the same three series labels. [How legends wrap on resize](#how-legends-wrap-on-resize)
 
-1. **Resolve the outer size.** After the resize, the example has a measured width of 360 and height of 320. With no explicit numeric dimensions, these become the new SVG `viewBox` dimensions.
-2. **Reserve margins and find the plot.** The margins are top 24, right 30, bottom 56, and left 50. The plot starts at SVG `(50, 24)`, with a width of `360 − 50 − 30 = 280` and height of `320 − 24 − 56 = 240`. Plot coordinates start at `(0, 0)` inside those margins.
-3. **Place the category bands.** The X scale uses `Q1` and `Q2` across the 280-unit plot width. Band padding `0.2` means inner padding `0.2` and outer padding `0.1` on each end. One step is `280 / (2 − 0.2 + 2 × 0.1) = 140`. Start the first band at `0.1 × 140 = 14` and the second at `14 + 140 = 154`. Each band is `140 × (1 − 0.2) = 112` units wide. With one series, each bar fills its band.
-4. **Map data values to Y positions.** The Y domain is `[0, 100]` and the plot range is `[240, 0]` because SVG Y increases downward. Apply `y(value) = 240 × (1 − value / 100)`. The zero baseline is at `240`, the Q1 bar starts at `120`, and the Q2 bar starts at `60`. Each bar height is the distance from its top to the baseline, or `120` and `180` respectively.
-5. **Draw the axes and bars.** The X axis sits at plot `y = 240` and its ticks sit at the band centers, `70` and `210`. The Y axis sits at plot `x = 0`. Its ticks for `0`, `50`, and `100` sit at plot `y = 240`, `120`, and `0`. The chart adds `(50, 24)` to place the plot in the outer SVG. For example, the Q1 bar starts at SVG `(64, 144)`.
+| Quarter | Series | Value | Initial plot rectangle `(x, y, width, height)` | Narrow plot rectangle with AutoSize on |
+| --- | --- | ---: | --- | --- |
+| Q1 | North America Enterprise Sales | 50 | `(26, 92, 68, 92)` | `(14, 92, 36, 92)` |
+| Q1 | Europe Commercial Sales | 25 | `(96, 138, 68, 46)` | `(52, 138, 36, 46)` |
+| Q1 | Asia Pacific Online Sales | 75 | `(166, 46, 68, 138)` | `(90, 46, 36, 138)` |
+| Q2 | North America Enterprise Sales | 75 | `(286, 46, 68, 138)` | `(154, 46, 36, 138)` |
+| Q2 | Europe Commercial Sales | 50 | `(356, 92, 68, 92)` | `(192, 92, 36, 92)` |
+| Q2 | Asia Pacific Online Sales | 100 | `(426, 0, 68, 184)` | `(230, 0, 36, 184)` |
 
-| Bar | Initial plot rectangle `(x, y, width, height)` | Narrow plot rectangle with AutoSize on |
-| --- | --- | --- |
-| Q1, value 50 | `(26, 120, 208, 120)` | `(14, 120, 112, 120)` |
-| Q2, value 75 | `(286, 60, 208, 180)` | `(154, 60, 112, 180)` |
+## How legends wrap on resize
+
+1. **Wrap and measure the label text.** `legend.maxItemWidth: 110` limits the text width. The `label` override uses `overflow: 'wrap'` and `maxLines: 2` for `target: 'legend'`. Pretext measures each label in Arial at 12 px in this example. With the swatches and their gaps included, the three entries measure 104, 122, and 116 units. The text width limit stays at 110 as the container resizes.
+2. **Pack the entries into rows.** With `legend.wrap: true`, the bottom legend uses the plot width minus 12 units of padding on each side. At 600 px, 496 units are available and all three entries plus two 14-unit gaps need 370. At 360 px, 256 units are available. The first two entries need `104 + 14 + 122 = 240`. The third starts a new row. Each row centers separately in the width available.
+3. **Position the legend in its slot.** The two 32-unit rows, 8-unit row gap, and 4 units of padding at each end use the full 80-unit slot. The legend starts at SVG `(50, 232)` after the redraw. At 600 px, the one-row legend fits in 40 units and centers vertically in the same slot, starting at SVG `(50, 252)`.
+
+The word breaks inside each label come from its width limit and overflow style. The number of rows comes from the space available to fit whole swatch-and-label entries. Top and bottom legends wrap entries into rows based on plot width. Left and right legends wrap entries into columns based on plot height. The initial margin calculation reserves a baseline allowance. Set the margin for the number of rows or columns you expect at the smallest chart size.
 
 ## Try the example
 
-Use this in an app with a JavaScript bundler. Change the container from 600 to 360 pixels with the button. To compare modes, set `autoSize` to `false` and start with a fresh render at 600 pixels.
+Use this in an app with a JavaScript bundler. Switch the container width with the button. To compare modes, set `autoSize` to `false` and start with a fresh render at 600 px.
 
 ```html
-<button type="button" id="narrow-sales">Set width to 360 px</button>
+<button type="button" id="narrow-sales">Switch between 600 px and 360 px</button>
 <div id="sales-frame" style="width: 600px; height: 320px;">
   <mc-bar-chart id="sales"></mc-bar-chart>
 </div>
@@ -50,72 +61,50 @@ Use this in an app with a JavaScript bundler. Change the container from 600 to 3
 
   const frame = document.querySelector('#sales-frame');
   const chart = document.querySelector('#sales');
+  const keys = [
+    'North America Enterprise Sales',
+    'Europe Commercial Sales',
+    'Asia Pacific Online Sales'
+  ];
+
   chart.config = {
     autoSize: true,
-    margin: { top: 24, right: 30, bottom: 56, left: 50 },
     indexBy: 'quarter',
-    keys: ['sales'],
-    data: [{ quarter: 'Q1', sales: 50 }, { quarter: 'Q2', sales: 75 }],
+    keys,
+    data: [
+      { quarter: 'Q1', [keys[0]]: 50, [keys[1]]: 25, [keys[2]]: 75 },
+      { quarter: 'Q2', [keys[0]]: 75, [keys[1]]: 50, [keys[2]]: 100 }
+    ],
     groupMode: 'grouped',
     layout: 'vertical',
     padding: 0.2,
+    innerPadding: 2,
+    margin: { top: 24, right: 30, bottom: 112, left: 50 },
+    themeMode: 'light',
+    theme: { fontFamily: 'Arial' },
+    colors: ['#2563eb', '#10b981', '#f59e0b'],
     yScale: { type: 'linear', min: 0, max: 100, nice: false, tickCount: 2 },
-    layers: ['axes', 'bars'],
+    layers: ['axes', 'bars', 'legends'],
     enableLabels: false,
     outerLabels: { enabled: false },
-    legend: { enabled: false },
+    legend: {
+      position: 'bottom',
+      wrap: true,
+      fontSize: 12,
+      maxItemWidth: 110,
+      padding: { top: 4, right: 12, bottom: 4, left: 12 }
+    },
+    label: { target: 'legend', overflow: 'wrap', maxLines: 2 },
     animate: false
   };
 
   document.querySelector('#narrow-sales').addEventListener('click', () => {
-    frame.style.width = '360px';
+    frame.style.width = frame.style.width === '600px' ? '360px' : '600px';
   });
 </script>
 ```
 
 All ten charts support `autoSize: true`, the HTML `auto-size` attribute, and the `chart.autoSize` property. The configuration value takes precedence over the HTML attribute. The library default is off. Give the host or its container a measurable CSS width and height.
-
-## How legends wrap on resize
-
-![At 600 px, three legend entries fit on one row. At 360 px, AutoSize on moves the third entry to a second row. With AutoSize off, the existing row scales with the SVG. Each label has two lines in all three views.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-legend.svg)
-
-**Entry wrapping** moves the swatch and label together. The default `legend.wrap: true` starts a new row for a top or bottom legend when the next entry and its gap exceed the available plot width after padding. A left or right legend starts a new column when entries exceed the available plot height after padding.
-
-**Label wrapping** breaks the text inside one entry. Set `legend.maxItemWidth` and use `label: { target: 'legend', overflow: 'wrap', maxLines: 2 }` to have Pretext measure the text and wrap it onto up to two lines. A width limit alone uses the default single-line ellipsis. With label wrapping enabled and `legend.wrap: false`, labels can use two lines and the entries stay on one row or column. The fixed text width limit stays the same after a resize. AutoSize redraws the legend using the new plot dimensions, so whole entries can move even when each label keeps the same line breaks.
-
-For the 600 → 360 px example, the plot narrows from 520 to 280 px. Subtract 12 px of legend padding on each side to get 496 and 256 px of usable width. With Arial at 12 px, these three wrapped labels produced entries 104, 122, and 116 px wide, including their swatches and swatch gaps. All three entries and two 14 px gaps need 370 px, so they fit on one row at 600 px. At 360 px with AutoSize on, the first two need 240 px and the third moves to a centered second row. With AutoSize off, the old single row stays in the SVG and scales with the rest of the drawing until the next redraw.
-
-Append this to the example's module script and start at 600 px. Narrow the container with the same button.
-
-```js
-const keys = [
-  'North America Enterprise Sales',
-  'Europe Commercial Sales',
-  'Asia Pacific Online Sales'
-];
-
-chart.config = {
-  ...chart.config,
-  keys,
-  data: [
-    { quarter: 'Q1', [keys[0]]: 40, [keys[1]]: 55, [keys[2]]: 68 },
-    { quarter: 'Q2', [keys[0]]: 53, [keys[1]]: 63, [keys[2]]: 75 }
-  ],
-  theme: { fontFamily: 'Arial' },
-  margin: { ...chart.config.margin, bottom: 112 },
-  layers: ['axes', 'bars', 'legends'],
-  legend: {
-    position: 'bottom',
-    wrap: true,
-    fontSize: 12,
-    maxItemWidth: 110,
-    padding: { top: 4, right: 12, bottom: 4, left: 12 }
-  },
-  label: { target: 'legend', overflow: 'wrap', maxLines: 2 }
-};
-```
-
-The layout reserves a baseline legend allowance. Give the legend's side enough margin for the rows or columns you expect at the smallest chart size. The two 32 px rows, 8 px row gap, and 8 px total vertical padding need an 80 px legend slot. The 112 px bottom margin also leaves 24 px for the X axis labels and an 8 px gap below the legend.
 
 ## How width and height are resolved
 
