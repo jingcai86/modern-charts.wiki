@@ -79,7 +79,7 @@ Studio handles this automatically for its chart previews and playgrounds. [Studi
 
 The current package source supports importing the root, core, and chart entry points on the server. The browser renders the chart SVG after it registers the custom element and receives its config. Serve the sized chart host and an HTML data table in the initial page so readers can access the data before the chart loads. In a browser entry point or client component, import the chart and assign its data or config.
 
-For working plain HTML and Next.js examples, see the [Server-Side Rendering guide](https://jingcai86.github.io/modern-charts/#/guide/ssr).
+For working plain HTML and Next.js examples and the status of Node-safe imports in the npm release, see the [Server-Side Rendering guide](https://jingcai86.github.io/modern-charts/#/guide/ssr) and the [SSR release note](Architecture-Limits#server-side-rendering-and-static-svg).
 
 ## Related documentation
 
