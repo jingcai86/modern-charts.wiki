@@ -1,0 +1,1 @@
+[Repository](https://github.com/jingcai86/modern-charts) · [Live Studio](https://jingcai86.github.io/modern-charts/) · [npm](https://www.npmjs.com/package/modern-charts) · [MIT License](https://github.com/jingcai86/modern-charts/blob/main/LICENSE)

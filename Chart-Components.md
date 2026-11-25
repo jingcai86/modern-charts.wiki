@@ -1,0 +1,62 @@
+# Chart Components
+
+modern-charts provides ten chart Web Components. Each has a chart-specific data model and a configurable rendering pipeline, with shared controls for themes, labels, tooltips, animation, accessibility, and internationalization.
+
+Open a chart in Studio to inspect its data, edit its configuration, toggle rendering layers, and inspect events. Shared controls are shown according to the chart's supported capabilities; an available option can also depend on which layers are enabled.
+
+## Chart reference
+
+| Component and source | Data shape | Selected capabilities | Playground |
+| --- | --- | --- | --- |
+| [`<mc-line-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-line-chart.ts) | Series with `id` and `data: [{ x, y }]`; `y` can be `null`. | Multiple series, curves, optional areas, stacking, null handling, point labels, slice tooltips, markers, and viewport zoom/pan. | [Line and area](https://jingcai86.github.io/modern-charts/#/chart/line) |
+| [`<mc-bar-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-bar-chart.ts) | Records selected by `indexBy`, with numeric series named in `keys`. | Grouped or stacked bars, vertical/horizontal layout, reverse order, bar sizing, outer labels, markers, and viewport zoom/pan. | [Bar](https://jingcai86.github.io/modern-charts/#/chart/bar) |
+| [`<mc-pie-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-pie-chart.ts) | `{ id, value, label?, color? }[]`. | Pie, donut, and rose layouts; angle ranges; sorting; hover offset; arc labels; link labels; and a center summary. | [Pie and donut](https://jingcai86.github.io/modern-charts/#/chart/pie) |
+| [`<mc-heatmap-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-heatmap-chart.ts) | Rows with `id` and `data: [{ x, y }]`; `x` names a column and `y` holds its value or `null`. | Color scales, rectangular or circular cells, independent row/column padding, value-based sizing, square cells, empty-cell styling, and a color legend. | [Heatmap](https://jingcai86.github.io/modern-charts/#/chart/heatmap) |
+| [`<mc-radar-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-radar-chart.ts) | Records selected by `indexBy`, with numeric series named in `keys`. | Circular or polygon grids, split-area shading, rotation, filled series, blend modes, dots, dot labels, and legends. | [Radar](https://jingcai86.github.io/modern-charts/#/chart/radar) |
+| [`<mc-sunburst-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-sunburst-chart.ts) | A hierarchy with `name`, optional `value`, and optional `children`. | Radial partitions, angle ranges, parent color inheritance, label orientation, focus highlighting, drilldown, and a center summary. | [Sunburst](https://jingcai86.github.io/modern-charts/#/chart/sunburst) |
+| [`<mc-sankey-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-sankey-chart.ts) | `{ nodes: [{ id }], links: [{ source, target, value }] }`. | Directed acyclic flows, horizontal/vertical layout, node alignment, curved gradient links, adjacency/trajectory focus, labels, and viewport zoom/pan. | [Sankey](https://jingcai86.github.io/modern-charts/#/chart/sankey) |
+| [`<mc-scatter-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-scatter-chart.ts) | Series with `id` and `data: [{ x, y, size? }]`. | Bubble sizing, symbol shapes and rotation, deterministic jitter, nearest-point interaction, regression trendlines, clipping, markers, and viewport zoom/pan. | [Scatter and bubble](https://jingcai86.github.io/modern-charts/#/chart/scatter) |
+| [`<mc-treemap-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-treemap-chart.ts) | A hierarchy with `name`, optional `value`, and optional `children`. | Squarify, resquarify, binary, slice, dice, and slice-dice tiling; parent headers; label orientation; color grouping; and subtree drilldown. | [Treemap](https://jingcai86.github.io/modern-charts/#/chart/treemap) |
+| [`<mc-gauge-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-gauge-chart.ts) | A gauge datum, or an array of gauge data; fields include `value`, `min`, `max`, `label`, `unit`, `target`, and `bands`. | Track and value arcs, colored bands, major/minor ticks, pointer styles, a target indicator, center labels, and a legend. | [Gauge](https://jingcai86.github.io/modern-charts/#/chart/gauge) |
+
+The [TypeScript data definitions](https://github.com/jingcai86/modern-charts/blob/main/src/core/types.ts) describe the complete input shapes and optional fields. Studio examples provide working configurations for each chart.
+
+## Default rendering layers
+
+These are the exact layer names and order returned by each chart's `defaultLayers` getter. Names are case-sensitive. A layer can produce no visible marks when its feature is disabled or the data does not require it.
+
+| Chart | Default `layers` order |
+| --- | --- |
+| Line | `grid`, `markers`, `axes`, `areas`, `lines`, `points`, `pointLabels`, `slices`, `legends` |
+| Bar | `grid`, `axes`, `bars`, `markers`, `labels`, `legends` |
+| Pie | `arcs`, `arcLabels`, `arcLinkLabels`, `center`, `legends` |
+| Heatmap | `axes`, `cells`, `labels`, `legends` |
+| Radar | `grid`, `axes`, `layers`, `dots`, `labels`, `legends` |
+| Sunburst | `arcs`, `labels`, `center`, `legends` |
+| Sankey | `links`, `nodes`, `labels`, `legends` |
+| Scatter | `grid`, `markers`, `axes`, `trendline`, `nodes`, `labels`, `legends` |
+| Treemap | `tiles`, `labels`, `legends` |
+| Gauge | `track`, `bands`, `valueArc`, `ticks`, `needle`, `center`, `legends` |
+
+Set `chart.config.layers` to choose or reorder built-in layers and insert custom render functions. This replaces the default list. Chart headings, tooltip hosts, loading/empty overlays, and viewport controls are managed separately by the base chart.
+
+See [Component Architecture](Component-Architecture) and the [Custom Layers guide](https://jingcai86.github.io/modern-charts/#/guide/custom-layers) for composition examples.
+
+## Import one chart or the full library
+
+```js
+import 'modern-charts/bar'; // Registers <mc-bar-chart> and its required shared elements.
+```
+
+The other chart entry points are `modern-charts/line`, `/pie`, `/heatmap`, `/radar`, `/sunburst`, `/sankey`, `/scatter`, `/treemap`, and `/gauge`.
+
+```js
+import 'modern-charts';      // Registers all chart and shared components.
+import 'modern-charts/core'; // Shared engines and components, without chart registration.
+```
+
+Imports register their components idempotently. Use the chart subpath when an application only needs that chart; the resulting bundle also depends on the application's bundler and imports.
+
+## Related documentation
+
+[Home](Home) · [Features](Features) · [Component Architecture](Component-Architecture) · [Studio and Guides](Studio-and-Guides) · [Internationalization](Internationalization) · [AI Context](AI-Context)
