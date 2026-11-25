@@ -9,6 +9,8 @@ See [Chart Components](Chart-Components) for chart-specific capabilities and [Co
 | Area | Capabilities |
 | --- | --- |
 | Configuration | Assign `chart.config`, call `chart.setConfig()`, set supported HTML attributes, or compose configuration child elements. `chart.data` updates data independently. |
+| Responsive sizing | Enable `autoSize: true` or use the `auto-size` attribute. In browsers with `ResizeObserver`, charts recalculate the plot when their resolved dimensions change. [AutoSize](AutoSize). |
+| Loading and SSR | Import a single chart on demand, or deliver a sized chart host and HTML data table before the browser mounts the chart. [Lazy loading and browser mounting](Chart-Components#lazy-load-a-chart-in-your-app). |
 | Scales and axes | Numeric, temporal, and categorical mappings; supported charts expose axis placement, titles, ticks, bounds, reversal, padding, nice domains, and clamping. See the [scale manager](https://github.com/jingcai86/modern-charts/blob/main/src/core/scale-manager.ts) and [public types](https://github.com/jingcai86/modern-charts/blob/main/src/core/types.ts) for supported modes. |
 | Viewport interaction | Zoom, pan, brush selection, slider ranges, direction constraints, and optional viewport controls through `<mc-view-layer>` and `config.view`, where supported. |
 | Markers and thresholds | Reference lines, shaded areas, and coordinate points; numeric values or statistical presets (`min`, `max`, `average`/`mean`, `median`); labels, outside annotations, legend entries, and conditional item/partial styling. |

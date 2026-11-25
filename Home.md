@@ -11,9 +11,10 @@ Reference material for the chart library and Studio. For installation, a working
 | Page | Contents |
 | --- | --- |
 | [Features](Features) | Configuration, scales, interaction, markers, legends, palettes, typography, animation, accessibility, and an extended configuration example. |
-| [Chart Components](Chart-Components) | The ten chart types, data shapes, capabilities, exact default rendering layers, and package entry points. |
+| [Chart Components](Chart-Components) | The ten chart types, data shapes, default layers, package entry points, lazy loading, and server-rendered apps. |
 | [Component Architecture](Component-Architecture) | Shared Web Components, declarative child configuration, managed layers, and custom rendering. |
-| [Studio and Guides](Studio-and-Guides) | Gallery navigation, Theme and Appearance, compact playground controls, section info icons, and all twelve interactive guides. |
+| [AutoSize](AutoSize) | Responsive sizing, plot coordinates, and how each chart places its marks. |
+| [Studio and Guides](Studio-and-Guides) | Lazy-loaded chart previews, Theme and Appearance, playground controls, and interactive guides. |
 | [Internationalization](Internationalization) | Application defaults, per-chart locale and timezone settings, message templates, formatters, and RTL text. |
 | [AI Context](AI-Context) | Machine-readable references, per-chart specifications, JSON catalog, package exports, and context synchronization. |
 

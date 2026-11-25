@@ -55,8 +55,32 @@ import 'modern-charts';      // Registers all chart and shared components.
 import 'modern-charts/core'; // Shared engines and components, without chart registration.
 ```
 
-Imports register their components idempotently. Use the chart subpath when an application only needs that chart; the resulting bundle also depends on the application's bundler and imports.
+Imports register their components idempotently in the browser. Use the chart subpath when an application only needs that chart. The resulting bundle depends on the application's bundler and imports.
+
+### Lazy-load a chart in your app
+
+Call a dynamic per-chart import when you need the chart, for example when a panel opens or a chart host approaches the viewport. Wait for the import before assigning the config. For sizing the chart host, see [AutoSize](AutoSize).
+
+```js
+async function mountBarChart(chart, data) {
+  await import('modern-charts/bar');
+  chart.config = {
+    data,
+    indexBy: 'quarter',
+    keys: ['Cloud'],
+    autoSize: true
+  };
+}
+```
+
+Studio handles this automatically for its chart previews and playgrounds. [Studio loading behavior](Studio-and-Guides#automatic-lazy-loading).
+
+### Mount charts in a server-rendered app
+
+The current package source supports importing the root, core, and chart entry points on the server. The browser renders the chart SVG after it registers the custom element and receives its config. Serve the sized chart host and an HTML data table in the initial page so readers can access the data before the chart loads. In a browser entry point or client component, import the chart and assign its data or config.
+
+For working plain HTML and Next.js examples, see the [Server-Side Rendering guide](https://jingcai86.github.io/modern-charts/#/guide/ssr).
 
 ## Related documentation
 
-[Home](Home) · [Features](Features) · [Component Architecture](Component-Architecture) · [Studio and Guides](Studio-and-Guides) · [Internationalization](Internationalization) · [AI Context](AI-Context)
+[Home](Home) · [Features](Features) · [Component Architecture](Component-Architecture) · [AutoSize](AutoSize) · [Studio and Guides](Studio-and-Guides) · [Internationalization](Internationalization) · [AI Context](AI-Context)

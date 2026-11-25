@@ -4,6 +4,7 @@
 - [Features](Features)
 - [Chart Components](Chart-Components)
 - [Component Architecture](Component-Architecture)
+- [AutoSize](AutoSize)
 - [Studio and Guides](Studio-and-Guides)
 - [Internationalization](Internationalization)
 - [AI Context](AI-Context)

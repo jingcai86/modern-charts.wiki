@@ -4,6 +4,16 @@ Each chart extends `MCBaseChart`, which coordinates configuration, rendering lay
 
 The [core registry](https://github.com/jingcai86/modern-charts/blob/main/src/core/registry.ts), [base chart](https://github.com/jingcai86/modern-charts/blob/main/src/core/base-chart.ts), and [public types](https://github.com/jingcai86/modern-charts/blob/main/src/core/types.ts) are the source references for the APIs below.
 
+## Shared rendering internals
+
+| Module | Responsibility |
+| --- | --- |
+| [`base-chart.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/core/base-chart.ts) | Owns the element lifecycle and coordinates configuration, observers, SVG rendering, chart state, and interaction. |
+| [`chart-layout.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/core/chart-layout.ts) | Resolves the outer SVG size, margins, and inner plot size. [AutoSize](AutoSize). |
+| [`chart-layers.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/core/chart-layers.ts) | Resolves the ordered layers from chart defaults, config, and declarative children. |
+| [`chart-styles.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/core/chart-styles.ts) | Defines the shared chart Shadow DOM stylesheet. |
+| [`chart-view-controller.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/core/chart-view-controller.ts) | Applies viewport transforms and handles pan, zoom, brush, range slider, and controls. |
+
 ## Shared components
 
 The registry includes capability components, configuration layers, aliases, and adapters for custom rendering. A registered component is available to a chart; its effect depends on the chart's data model, enabled layers, and configuration.
@@ -132,5 +142,6 @@ That example uses the bar chart's built-in layer names. Select the pipeline for 
 - [Patterns and Gradients guide](https://jingcai86.github.io/modern-charts/#/guide/patterns)
 - [Accessibility guide](https://jingcai86.github.io/modern-charts/#/guide/accessibility)
 - [Chart State guide](https://jingcai86.github.io/modern-charts/#/guide/chart-state)
+- [AutoSize reference](AutoSize)
 
 [Home](Home) · [Features](Features) · [Chart Components](Chart-Components) · [Studio and Guides](Studio-and-Guides) · [Internationalization](Internationalization) · [AI Context](AI-Context)
