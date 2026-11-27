@@ -1,5 +1,7 @@
 # Markers, Events and Accessibility
 
+![Threshold markers with partial match coloring and W3C ARIA keyboard roving focus](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/markers-and-aria.svg)
+
 ## Markers and thresholds (`<mc-marker-layer>`)
 
 Add reference lines, shaded bands, and threshold rules on Cartesian charts (`line`, `bar`, `scatter`, `heatmap`) via `config.markers` or `<mc-marker>` children:

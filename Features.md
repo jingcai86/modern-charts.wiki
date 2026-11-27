@@ -2,6 +2,8 @@
 
 `modern-charts` combines Web Components with D3 layout math and Pretext off-DOM text measurement. Applications can import individual chart entry points and choose which optional feature chunks to load at registration.
 
+![Modular Feature Bootstrapping and Async Chunks](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/feature-bootstrapping.svg)
+
 - **D3 (`d3`)**: Computes scales, SVG path/arc geometry, hierarchy and Sankey layouts, color interpolation, and zoom math while the Web Components own the DOM and layer lifecycle.
 - **Pretext (`@chenglou/pretext`)**: Measures, wraps, and truncates chart text in pure JavaScript without querying the live DOM, eliminating layout thrashing and synchronous reflows during rendering.
 

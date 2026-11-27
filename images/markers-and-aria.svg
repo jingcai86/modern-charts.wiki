@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="340" viewBox="0 0 820 340" role="img" aria-labelledby="ma-title ma-desc">
+  <title id="ma-title">Threshold Markers, Partial Match Styling, and W3C ARIA Keyboard Navigation</title>
+  <desc id="ma-desc">Left panel shows an mc-marker threshold line with partial match coloring splitting bars at the threshold. Right panel shows W3C ARIA keyboard roving focus and unified chart.on() events.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, sans-serif; fill: #0f172a; }
+    .title { font-size: 17px; font-weight: 700; }
+    .sub { font-size: 12px; fill: #475569; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+    .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+  </style>
+
+  <rect width="820" height="340" rx="20" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Left Panel: Threshold Marker with Partial Coloring -->
+  <rect x="22" y="22" width="376" height="296" rx="16" class="panel"/>
+  <text x="38" y="48" class="title">Threshold Markers (&lt;mc-marker&gt;)</text>
+  <text x="38" y="68" class="sub">condition: 'below' · matchScope: 'partial' | 'item' | 'series'</text>
+
+  <line x1="48" y1="262" x2="372" y2="262" stroke="#94a3b8" stroke-width="1.5"/>
+
+  <!-- Bar 1 (below SLA -> red) -->
+  <rect x="74" y="196" width="54" height="66" rx="4" fill="#ef4444"/>
+  <!-- Bar 2 (crosses SLA -> blue top, red bottom) -->
+  <rect x="156" y="122" width="54" height="58" rx="4" fill="#2563eb"/>
+  <rect x="156" y="180" width="54" height="82" fill="#ef4444"/>
+  <!-- Bar 3 (crosses SLA -> blue top, red bottom) -->
+  <rect x="238" y="96" width="54" height="84" rx="4" fill="#2563eb"/>
+  <rect x="238" y="180" width="54" height="82" fill="#ef4444"/>
+
+  <!-- Threshold Line at y=180 -->
+  <line x1="48" y1="180" x2="372" y2="180" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <rect x="278" y="152" width="90" height="22" rx="6" fill="#fef2f2" stroke="#ef4444"/>
+  <text x="323" y="167" text-anchor="middle" class="mono" font-weight="700" fill="#b91c1c">SLA Floor</text>
+
+  <text x="38" y="294" class="mono" fill="#334155">value: 'average' | 'median' | 'min' | 'max' | 150</text>
+
+  <!-- Right Panel: W3C ARIA & Unified Events -->
+  <rect x="422" y="22" width="376" height="296" rx="16" class="panel"/>
+  <text x="438" y="48" class="title">W3C ARIA, Roving Focus &amp; chart.on()</text>
+  <text x="438" y="68" class="sub">Keyboard ArrowLeft/ArrowRight navigation &amp; live announcements</text>
+
+  <line x1="448" y1="230" x2="772" y2="230" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="476" y="148" width="52" height="82" rx="5" fill="#93c5fd"/>
+  <!-- Focused bar with focus ring -->
+  <rect x="554" y="106" width="60" height="128" rx="8" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="4 2"/>
+  <rect x="558" y="110" width="52" height="120" rx="5" fill="#2563eb"/>
+  <rect x="640" y="132" width="52" height="98" rx="5" fill="#93c5fd"/>
+
+  <!-- Keyboard pill -->
+  <rect x="536" y="76" width="96" height="22" rx="6" fill="#1e3a8a"/>
+  <text x="584" y="91" text-anchor="middle" class="mono" fill="#ffffff">← Focus →</text>
+
+  <!-- Live region & event payload -->
+  <rect x="442" y="244" width="336" height="58" rx="10" fill="#0f172a"/>
+  <text x="456" y="264" class="mono" fill="#6ee7b7">aria-live: "Cloud, Q2: $168.4M (2 of 3)"</text>
+  <text x="456" y="286" class="mono" fill="#93c5fd">chart.on('click', e =&gt; e.target === 'item')</text>
+</svg>

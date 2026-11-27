@@ -2,6 +2,8 @@
 
 Built-in tooltips (`<mc-tooltip>`) are enabled by default (`features.tooltip: true`) and load as a separate async chunk. You can customize them via callbacks, templates, and CSS parts, or disable the built-in hosts and project custom UI into `slot="tooltip"`.
 
+![Built-in mc-tooltip vs custom slot="tooltip"](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/tooltip-modes.svg)
+
 ## Built-in `<mc-tooltip>` (`features.tooltip: true`)
 
 Each interactive chart manages internal `<mc-tooltip>` singletons for chart items and legends. Configure tooltips via `chart.config.tooltip` or a declarative `<mc-tooltip>` child:

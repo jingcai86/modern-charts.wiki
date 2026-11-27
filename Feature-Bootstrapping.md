@@ -2,6 +2,8 @@
 
 `modern-charts` splits optional runtime capabilities into independent lazy chunks so applications only download the features they use.
 
+![Modular Feature Bootstrapping and Async Chunks](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/feature-bootstrapping.svg)
+
 ## Registration options
 
 Pass `features` to `registerModernCharts()`, any standalone chart registration function (`registerBarChart()`, `registerLineChart()`, etc.), or `configureChartFeatures()`:

@@ -2,6 +2,8 @@
 
 Every chart includes a `<mc-chart-state>` overlay (`features.chartState: true` by default) whose renderer loads as a separate async chunk.
 
+![Animated loading, ready, and empty state transitions](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/loading-empty-states.gif)
+
 ## State lifecycle
 
 A chart is always in one of three states (`chart.chartState`):

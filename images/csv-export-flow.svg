@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="270" viewBox="0 0 820 270" role="img" aria-labelledby="csv-title csv-desc">
+  <title id="csv-title">RFC 4180 CSV Data Export Pipeline</title>
+  <desc id="csv-desc">Shows how chart.toCsv() and chart.exportCsv() serialize chart data through custom columns, headers, and formatValue into RFC 4180 CSV output and the cancelable mc-export event.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, sans-serif; fill: #0f172a; }
+    .title { font-size: 18px; font-weight: 700; }
+    .sub { font-size: 12.5px; fill: #475569; }
+    .card-title { font-size: 14px; font-weight: 700; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+    .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #2563eb; stroke-width: 2.2; }
+  </style>
+
+  <rect width="820" height="270" rx="20" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="36" class="title">Opt-In RFC 4180 CSV Export Pipeline (features.csvExport: true)</text>
+  <text x="28" y="56" class="sub">Normalize any of the 10 chart data models into tabular rows with custom formatters and headers</text>
+
+  <!-- Step 1 -->
+  <rect x="28" y="80" width="224" height="162" rx="14" class="box"/>
+  <rect x="42" y="94" width="90" height="20" rx="10" fill="#dbeafe"/>
+  <text x="87" y="108" text-anchor="middle" class="mono" font-weight="700" fill="#1d4ed8">1. EXTRACT</text>
+  <text x="42" y="134" class="card-title">10 Chart Data Models</text>
+  <text x="42" y="156" class="sub">Bar · Line · Pie · Heatmap</text>
+  <text x="42" y="174" class="sub">Radar · Sunburst · Sankey</text>
+  <text x="42" y="192" class="sub">Scatter · Treemap · Gauge</text>
+  <text x="42" y="220" class="mono" fill="#2563eb">chart.toCsv(options)</text>
+
+  <!-- Step 2 -->
+  <path class="arrow" d="M252 161 L286 161"/>
+  <polygon points="286,156 296,161 286,166" fill="#2563eb"/>
+
+  <rect x="298" y="80" width="224" height="162" rx="14" class="box"/>
+  <rect x="312" y="94" width="110" height="20" rx="10" fill="#e0e7ff"/>
+  <text x="367" y="108" text-anchor="middle" class="mono" font-weight="700" fill="#3730a3">2. TRANSFORM</text>
+  <text x="312" y="134" class="card-title">Columns &amp; Escaping</text>
+  <text x="312" y="156" class="mono" fill="#334155">columns / headers</text>
+  <text x="312" y="176" class="mono" fill="#334155">formatValue(val, ctx)</text>
+  <text x="312" y="196" class="mono" fill="#334155">delimiter · bom: true</text>
+  <text x="312" y="220" class="mono" fill="#4338ca">chart.exportCsv(options)</text>
+
+  <!-- Step 3 -->
+  <path class="arrow" d="M522 161 L556 161"/>
+  <polygon points="556,156 566,161 556,166" fill="#2563eb"/>
+
+  <rect x="568" y="80" width="224" height="162" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <rect x="582" y="94" width="118" height="20" rx="10" fill="#065f46"/>
+  <text x="641" y="108" text-anchor="middle" class="mono" font-weight="700" fill="#6ee7b7">3. CSV &amp; EVENT</text>
+  <text x="582" y="136" class="mono" fill="#93c5fd">quarter,Cloud,Edge</text>
+  <text x="582" y="156" class="mono" fill="#e2e8f0">Q1,"$142.0M","$94.0M"</text>
+  <text x="582" y="176" class="mono" fill="#e2e8f0">Q2,"$168.4M","$118.2M"</text>
+  <text x="582" y="196" class="mono" fill="#e2e8f0">Q3,"$194.0M","$136.5M"</text>
+  <text x="582" y="222" class="mono" fill="#34d399">Dispatches 'mc-export'</text>
+</svg>

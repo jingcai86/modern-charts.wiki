@@ -2,6 +2,8 @@
 
 Every `<mc-*-chart>` element supports live post-render updates without recreating the Web Component.
 
+![Animated keyed data transitions for adding, randomizing, and removing data points](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/data-transitions.gif)
+
 ## Keyed data transitions across all 10 charts
 
 Assigning `chart.data = nextData` or `chart.setConfig({ ...chart.config, data: nextData })` retains keyed SVG item groups (`joinChartItems`) and smoothly animates entering, updating, reordered, and exiting marks across all ten chart types:

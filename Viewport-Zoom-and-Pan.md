@@ -2,6 +2,8 @@
 
 Viewport zoom, pan, brush selection, and range sliders are loaded on demand when `features.zoom: true` is enabled at registration (`default: false`).
 
+![Viewport zoom toolbar, brush selection, and range slider](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/viewport-zoom.svg)
+
 ## Enable and configure
 
 ```js

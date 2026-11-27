@@ -2,6 +2,8 @@
 
 modern-charts provides ten chart Web Components. Each has a chart-specific data model and a configurable rendering pipeline, with shared controls for themes, labels, tooltips, animation, accessibility, and internationalization.
 
+![modern-charts gallery of 10 chart Web Components](https://raw.githubusercontent.com/jingcai86/modern-charts/main/assets/hero-gallery.png)
+
 Open a chart in Studio to inspect its data, edit its configuration, toggle rendering layers, and inspect events. Shared controls are shown according to the chart's supported capabilities; an available option can also depend on which layers are enabled.
 
 ## Chart reference

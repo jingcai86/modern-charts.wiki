@@ -2,6 +2,8 @@
 
 `modern-charts` separates color palettes from light/dark surface appearance, supports declarative SVG patterns and gradients, and measures typography off-DOM with `@chenglou/pretext`.
 
+![Built-in palettes, SVG patterns, and Pretext off-DOM labels](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/themes-and-patterns.svg)
+
 ## Themes and palettes
 
 - **Built-in palettes**: `shadcn` (default), `material`, `bootstrap`, `antd`, and Studio's generated grayscale `neutral` (starting at `#737373`). Each palette provides 20 colors.
