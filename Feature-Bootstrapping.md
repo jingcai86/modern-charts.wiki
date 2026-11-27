@@ -26,11 +26,11 @@ Top-level shorthands (`registerBarChart({ zoom: true, tooltip: false })`) are al
 
 | Feature key | Default | Lazy chunk | Behavior when disabled (`false`) | Documentation |
 | --- | --- | --- | --- | --- |
-| `features.zoom` | `false` | `chart-view-controller` | Skips zoom/pan/brush/slider controller and hides `.mc-view-controls`. | [Zoom, Selection and Export](Zoom-Selection-and-Export#viewport-zoom-and-pan) |
-| `features.csvExport` | `false` | `csv-export` | `chart.toCsv()` returns `""`; `chart.exportCsv()` returns an empty payload without downloading. | [Zoom, Selection and Export](Zoom-Selection-and-Export#csv-data-export) |
-| `features.selection` | `false` | `selection-engine` | Clicking or pressing `Enter`/`Space` on items fires normal item events without toggling selection state. | [Zoom, Selection and Export](Zoom-Selection-and-Export#interactive-item-selection) |
-| `features.chartState` | `true` | `chart-state-view` | Hides `<mc-chart-state>` visuals while keeping `chart.loading`, `chart.chartState`, `aria-busy`, and `mc-state-change`. | [Tooltips and Chart States](Tooltips-and-Chart-States#loading-and-empty-states) |
-| `features.tooltip` | `true` | `tooltip-view` | Skips downloading and mounting chart-owned `<mc-tooltip>` hosts while preserving custom `slot="tooltip"` elements and tooltip events. | [Tooltips and Chart States](Tooltips-and-Chart-States#tooltips-and-custom-tooltip-slot) |
+| `features.zoom` | `false` | `chart-view-controller` | Skips zoom/pan/brush/slider controller and hides `.mc-view-controls`. | [Viewport Zoom and Pan](Viewport-Zoom-and-Pan) |
+| `features.csvExport` | `false` | `csv-export` | `chart.toCsv()` returns `""`; `chart.exportCsv()` returns an empty payload without downloading. | [CSV Data Export](CSV-Data-Export) |
+| `features.selection` | `false` | `selection-engine` | Clicking or pressing `Enter`/`Space` on items fires normal item events without toggling selection state. | [Item Selection](Item-Selection) |
+| `features.chartState` | `true` | `chart-state-view` | Hides `<mc-chart-state>` visuals while keeping `chart.loading`, `chart.chartState`, `aria-busy`, and `mc-state-change`. | [Loading and Empty States](Loading-and-Empty-States) |
+| `features.tooltip` | `true` | `tooltip-view` | Skips downloading and mounting chart-owned `<mc-tooltip>` hosts while preserving custom `slot="tooltip"` elements and tooltip events. | [Tooltips](Tooltips) |
 
 ## Inspecting enabled features
 
@@ -46,4 +46,4 @@ console.log(chart.isFeatureEnabled('zoom'));   // true
 
 Try the interactive registration playground in the [Feature Bootstrapping & Lazy Loading guide](https://jingcai86.github.io/modern-charts/#/guide/bootstrapping).
 
-[Home](Home) · [Features](Features) · [Tooltips and Chart States](Tooltips-and-Chart-States) · [Zoom, Selection and Export](Zoom-Selection-and-Export)
+[Home](Home) · [Features](Features) · [Tooltips](Tooltips) · [Loading and Empty States](Loading-and-Empty-States) · [Viewport Zoom and Pan](Viewport-Zoom-and-Pan) · [Item Selection](Item-Selection) · [CSV Data Export](CSV-Data-Export)
