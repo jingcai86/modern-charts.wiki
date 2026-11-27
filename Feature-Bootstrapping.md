@@ -1,0 +1,49 @@
+# Feature Bootstrapping
+
+`modern-charts` splits optional runtime capabilities into independent lazy chunks so applications only download the features they use.
+
+## Registration options
+
+Pass `features` to `registerModernCharts()`, any standalone chart registration function (`registerBarChart()`, `registerLineChart()`, etc.), or `configureChartFeatures()`:
+
+```js
+import { registerBarChart } from 'modern-charts/bar';
+
+await registerBarChart({
+  features: {
+    zoom: true,         // default: false
+    csvExport: true,    // default: false
+    selection: true,    // default: false
+    chartState: true,   // default: true
+    tooltip: true       // default: true
+  }
+});
+```
+
+Top-level shorthands (`registerBarChart({ zoom: true, tooltip: false })`) are also accepted.
+
+## Feature matrix
+
+| Feature key | Default | Lazy chunk | Behavior when disabled (`false`) | Documentation |
+| --- | --- | --- | --- | --- |
+| `features.zoom` | `false` | `chart-view-controller` | Skips zoom/pan/brush/slider controller and hides `.mc-view-controls`. | [Zoom, Selection and Export](Zoom-Selection-and-Export#viewport-zoom-and-pan) |
+| `features.csvExport` | `false` | `csv-export` | `chart.toCsv()` returns `""`; `chart.exportCsv()` returns an empty payload without downloading. | [Zoom, Selection and Export](Zoom-Selection-and-Export#csv-data-export) |
+| `features.selection` | `false` | `selection-engine` | Clicking or pressing `Enter`/`Space` on items fires normal item events without toggling selection state. | [Zoom, Selection and Export](Zoom-Selection-and-Export#interactive-item-selection) |
+| `features.chartState` | `true` | `chart-state-view` | Hides `<mc-chart-state>` visuals while keeping `chart.loading`, `chart.chartState`, `aria-busy`, and `mc-state-change`. | [Tooltips and Chart States](Tooltips-and-Chart-States#loading-and-empty-states) |
+| `features.tooltip` | `true` | `tooltip-view` | Skips downloading and mounting chart-owned `<mc-tooltip>` hosts while preserving custom `slot="tooltip"` elements and tooltip events. | [Tooltips and Chart States](Tooltips-and-Chart-States#tooltips-and-custom-tooltip-slot) |
+
+## Inspecting enabled features
+
+```js
+import { getChartFeatures, isChartFeatureEnabled } from 'modern-charts/core';
+
+console.log(getChartFeatures());
+// { zoom: true, csvExport: true, selection: true, chartState: true, tooltip: true }
+
+console.log(isChartFeatureEnabled('tooltip')); // true
+console.log(chart.isFeatureEnabled('zoom'));   // true
+```
+
+Try the interactive registration playground in the [Feature Bootstrapping & Lazy Loading guide](https://jingcai86.github.io/modern-charts/#/guide/bootstrapping).
+
+[Home](Home) · [Features](Features) · [Tooltips and Chart States](Tooltips-and-Chart-States) · [Zoom, Selection and Export](Zoom-Selection-and-Export)
