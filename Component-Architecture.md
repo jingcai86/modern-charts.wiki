@@ -10,11 +10,17 @@ See the rendering, composition, and server-side boundaries in [Architecture Limi
 
 | Module | Responsibility |
 | --- | --- |
-| [`base-chart.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/core/base-chart.ts) | Owns the element lifecycle and coordinates configuration, observers, SVG rendering, chart state, and interaction. |
+| [`base-chart.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/core/base-chart.ts) | Owns the element lifecycle and coordinates configuration, observers, SVG rendering, chart state, custom slots (`slot="tooltip"`, `slot="loading"`, `slot="empty"`), and interaction. |
+| [`features.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/core/features.ts) | Manages runtime bootstrap feature flags (`zoom`, `csvExport`, `selection`, `chartState`, `tooltip`) and triggers lazy chunk loading. |
+| [`chart-item-join.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/core/chart-item-join.ts) | Retains keyed item groups across renders to animate entering, updating, reordered, and exiting chart items. |
 | [`chart-layout.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/core/chart-layout.ts) | Resolves the outer SVG size, margins, and inner plot size. [AutoSize](AutoSize). |
 | [`chart-layers.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/core/chart-layers.ts) | Resolves the ordered layers from chart defaults, config, and declarative children. |
-| [`chart-styles.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/core/chart-styles.ts) | Defines the shared chart Shadow DOM stylesheet. |
-| [`chart-view-controller.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/core/chart-view-controller.ts) | Applies viewport transforms and handles pan, zoom, brush, range slider, and controls. |
+| [`chart-styles.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/core/chart-styles.ts) | Defines the shared chart Shadow DOM stylesheet, layer reveal animations, and state overlay transitions. |
+| [`chart-view-controller.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/core/chart-view-controller.ts) | Lazy-loaded (`features.zoom: true`) viewport controller that applies pan, zoom, brush, range slider, and toolbar controls. |
+| [`selection-engine.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/core/selection-engine.ts) | Lazy-loaded (`features.selection: true`) single- and multi-select item selection engine. |
+| [`csv-export.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/core/csv-export.ts) | Lazy-loaded (`features.csvExport: true`) RFC 4180 CSV serializer and browser download helper. |
+| [`tooltip-view.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/components/tooltip-view.ts) | Lazy-loaded (`features.tooltip: true`, default) `<mc-tooltip>` surface renderer, positioning controller, and `<template>` interpolator. |
+| [`chart-state-view.ts`](https://github.com/jingcai86/modern-charts/blob/main/src/components/chart-state-view.ts) | Lazy-loaded (`features.chartState: true`, default) `<mc-chart-state>` overlay renderer with smooth entry/exit and `loading` ↔ `empty` transitions. |
 
 ## Shared components
 
@@ -104,7 +110,7 @@ themeLayer?.setAttribute('palette', 'neutral');
 
 The lookup prefers matching elements in the chart's light DOM and falls back to managed internal configuration elements in its shadow root. The animation and ARIA lookups also recognize their shorter aliases.
 
-The method does not return legend, tooltip, truncation, state, or label properties. Use an explicit child element when configuring those components. Separate methods include `chart.getTooltipElement()` for the managed tooltip and `chart.getStateElement()` for the state overlay; a static chart can have no tooltip element.
+The method does not return legend, tooltip, truncation, state, or label properties. Use an explicit child element when configuring those components. Separate methods include `chart.getTooltipElement()` for the managed item tooltip, `chart.getLegendTooltipElement()` for the managed legend tooltip, and `chart.getStateElement()` for the state overlay; a static chart (`isInteractive: false`) or a chart registered with `features.tooltip: false` mounts no built-in tooltip hosts and returns `null` from `getTooltipElement()` and `getLegendTooltipElement()`, while custom tooltip elements mounted in `<slot name="tooltip">` continue to receive `show(payload, context)`, `moveToPointer(clientX, clientY, containerRect)`, and `hide(target)` (`target: 'item' | 'legend'`).
 
 ## Extend the rendering pipeline
 

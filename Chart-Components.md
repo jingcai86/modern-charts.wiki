@@ -57,6 +57,26 @@ import 'modern-charts/core'; // Shared engines and components, without chart reg
 
 Imports register their components idempotently in the browser. Use the chart subpath when an application only needs that chart. The resulting bundle depends on the application's bundler and imports.
 
+### Configure bootstrap features at registration
+
+Call `registerModernCharts({ features })` or a standalone chart's `register<Chart>Chart({ features })` to choose which optional feature chunks download:
+
+```js
+import { registerBarChart } from 'modern-charts/bar';
+
+await registerBarChart({
+  features: {
+    zoom: true,         // default: false (opt-in)
+    csvExport: true,    // default: false (opt-in)
+    selection: true,    // default: false (opt-in)
+    // chartState: false, // default: true (set false to skip the built-in loading/empty overlay)
+    // tooltip: false     // default: true (set false to skip built-in <mc-tooltip> and use slot="tooltip")
+  }
+});
+```
+
+See the [Feature Bootstrapping & Lazy Loading guide](https://jingcai86.github.io/modern-charts/#/guide/bootstrapping) for live examples.
+
 ### Lazy-load a chart in your app
 
 Call a dynamic per-chart import when you need the chart, for example when a panel opens or a chart host approaches the viewport. Wait for the import before assigning the config. For sizing the chart host, see [AutoSize](AutoSize).

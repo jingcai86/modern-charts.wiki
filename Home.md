@@ -10,12 +10,12 @@ Reference material for the chart library and Studio. For installation, a working
 
 | Page | Contents |
 | --- | --- |
-| [Features](Features) | Configuration, scales, interaction, markers, legends, palettes, typography, animation, accessibility, and an extended configuration example. |
-| [Chart Components](Chart-Components) | The ten chart types, data shapes, default layers, package entry points, lazy loading, and server-rendered apps. |
-| [Component Architecture](Component-Architecture) | Shared Web Components, declarative child configuration, managed layers, and custom rendering. |
+| [Features](Features) | Feature bootstrapping, configuration, scales, zoom, item selection, CSV export, markers, legends, palettes, typography, tooltips, state overlays, animation, accessibility, and an extended configuration example. |
+| [Chart Components](Chart-Components) | The ten chart types, data shapes, default layers, package entry points, feature bootstrapping, lazy loading, and server-rendered apps. |
+| [Component Architecture](Component-Architecture) | Shared Web Components, lazy feature chunks, custom slots (`slot="tooltip"`, `slot="loading"`, `slot="empty"`), declarative child configuration, managed layers, and custom rendering. |
 | [Architecture Limits](Architecture-Limits) | SVG rendering tradeoffs, chart composition, SSR, and options for workloads that need another renderer. |
 | [AutoSize](AutoSize) | Responsive sizing, plot coordinates, and how each chart places its marks. |
-| [Studio and Guides](Studio-and-Guides) | Lazy-loaded chart previews, Theme and Appearance, playground controls, and interactive guides. |
+| [Studio and Guides](Studio-and-Guides) | Lazy-loaded chart previews, persistent guide topic groups, Theme and Appearance, playground controls, sandboxed callback execution, and all eighteen interactive guides. |
 | [Internationalization](Internationalization) | Application defaults, per-chart locale and timezone settings, message templates, formatters, and RTL text. |
 | [AI Context](AI-Context) | Machine-readable references, per-chart specifications, JSON catalog, package exports, and context synchronization. |
 

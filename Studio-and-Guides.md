@@ -9,9 +9,9 @@ The [live Studio](https://jingcai86.github.io/modern-charts/) provides a chart g
 The home route, [`#/`](https://jingcai86.github.io/modern-charts/#/), has two tabs:
 
 - **Chart Types** contains ten SVG chart previews with interactions and animation disabled. Each card is a link named by its chart title. Select a card or focus it and press Enter to open the playground.
-- **Guides & Resources** contains the interactive guides and the [AI Context (`llms.txt`) resource](https://jingcai86.github.io/modern-charts/llms.txt).
+- **Guides & Resources** organizes all eighteen interactive guides into six collapsible topic groups (**Integrations & Extensions**, **Colors, Patterns & Gradients**, **Labels & Layout**, **Data & Interaction**, **Optional Features**, and **Accessibility & Localization**) plus **Resources** for the [AI Context (`llms.txt`) resource](https://jingcai86.github.io/modern-charts/llms.txt).
 
-The Studio remembers the selected home tab. Detail and guide pages also provide a navigation dropdown to switch pages.
+The Studio remembers both the selected home tab and which guide topic groups you have opened or closed in `localStorage`, keeping the home **Guides & Resources** view and the top-right pages dropdown synchronized across visits.
 
 ### Automatic lazy loading
 
@@ -49,23 +49,30 @@ Playground configurations persist while navigating between Studio routes in the 
 
 ## Interactive guides
 
-The guides combine explanations, live chart examples, and editable configuration, CSS, or supported HTML examples where applicable. Reference code snippets have Copy controls.
+The guides combine explanations, live chart examples, and editable configuration, CSS, or supported HTML examples where applicable. When you edit JavaScript callback functions (such as `formatter`, `renderer`, or inline layer functions) in a guide editor, a **Run callback edits** action executes the callback safely inside an isolated QuickJS WebAssembly sandbox.
 
-| Guide | Topics |
-| --- | --- |
-| [Custom Layers](https://jingcai86.github.io/modern-charts/#/guide/custom-layers) | Ordered `config.layers` pipelines; inline render functions; named layers; declarative custom layers; `ctx.thresholds`. |
-| [Themes & Palettes](https://jingcai86.github.io/modern-charts/#/guide/themes) | Five built-in palettes; independent appearance; `generateColorPalette()` and directional `generateGradientPalette()`; custom brand tokens. |
-| [Working with D3](https://jingcai86.github.io/modern-charts/#/guide/d3) | `ctx.d3`, computed scales, SVG generators, statistical overlays, and custom layers. |
-| [Custom Labels](https://jingcai86.github.io/modern-charts/#/guide/custom-labels) | Universal `<mc-label>` formatters, Pretext measurement and wrapping, SVG and `<foreignObject>` rendering, icons, badges, and `labelRenderer`. |
-| [Unified Tooltips](https://jingcai86.github.io/modern-charts/#/guide/tooltips) | Reusable `<mc-tooltip>`; custom formatter and HTML/DOM renderers; item-anchored and pointer-following positioning, keyboard focus, and styling. |
-| [Label Truncation & Overflow](https://jingcai86.github.io/modern-charts/#/guide/truncation) | `<mc-truncate>`; Pretext measurement; ellipsis truncation and wrapping; character caps; text rotation; full-text overflow tooltips. |
-| [Events & Interactions](https://jingcai86.github.io/modern-charts/#/guide/events) | `chart.on()` and composed custom DOM events across items, axes, legends, markers, titles, zoom controls, and canvas. |
-| [Accessibility, ARIA & Static Charts](https://jingcai86.github.io/modern-charts/#/guide/accessibility) | Keyboard navigation, screen-reader labels, live announcements, hidden data-table fallback, reduced motion, and `isInteractive` / `isFocusable`. |
-| [Server-Side Rendering](https://jingcai86.github.io/modern-charts/#/guide/ssr) | Server-rendered chart hosts and data tables, browser initialization, and plain HTML and Next.js examples. |
-| [Internationalization (i18n)](https://jingcai86.github.io/modern-charts/#/guide/i18n) | Locale-aware numbers, percentages, currency and dates; timezones; translated messages and ARIA; RTL labels and legends. |
-| [Dynamic Updates & Streaming](https://jingcai86.github.io/modern-charts/#/guide/dynamic-updates) | Sliding-window data updates, `chart.data`, batched `setConfig()`, randomize/add/remove actions, resizing, and framework integration snippets. |
-| [Loading & Empty States](https://jingcai86.github.io/modern-charts/#/guide/chart-state) | Shared `<mc-chart-state>` overlays, automatic empty detection, loading and empty slots, CSS `::part()` hooks, and `mc-state-change`. |
-| [Patterns & Gradients](https://jingcai86.github.io/modern-charts/#/guide/patterns) | Chart-scoped SVG fills; dots, lines, squares, crosshatch, and custom patterns; directional gradients; `<mc-def>` and threshold-split fills. |
+Guides for bootstrap-controlled features display a clickable **`Default: true ↗`** or **`Default: false ↗`** pill in the guide header that links directly to the [Feature Bootstrapping & Lazy Loading guide](https://jingcai86.github.io/modern-charts/#/guide/bootstrapping).
+
+| Guide | Group | Bootstrap Default | Topics |
+| --- | --- | --- | --- |
+| [Server-Side Rendering (SSR)](https://jingcai86.github.io/modern-charts/#/guide/ssr) | Integrations & Extensions | — | Server-rendered chart hosts and data tables, browser initialization, and plain HTML and Next.js examples. |
+| [Working with D3](https://jingcai86.github.io/modern-charts/#/guide/d3) | Integrations & Extensions | — | `ctx.d3`, computed scales, SVG generators, statistical overlays, and custom layers. |
+| [Custom Layers](https://jingcai86.github.io/modern-charts/#/guide/custom-layers) | Integrations & Extensions | — | Ordered `config.layers` pipelines; inline render functions; named layers; declarative custom layers; `ctx.thresholds`. |
+| [Themes & Palettes](https://jingcai86.github.io/modern-charts/#/guide/themes) | Colors, Patterns & Gradients | — | Five built-in palettes; independent appearance; `generateColorPalette()` and directional `generateGradientPalette()`; custom brand tokens. |
+| [Patterns & Gradients (`<mc-def>`)](https://jingcai86.github.io/modern-charts/#/guide/patterns) | Colors, Patterns & Gradients | — | Chart-scoped SVG fills; dots, lines, squares, crosshatch, and custom patterns; directional gradients; `<mc-def>` and threshold-split fills. |
+| [Responsive Sizing (`autoSize`)](https://jingcai86.github.io/modern-charts/#/guide/auto-size) | Labels & Layout | — | Interactive container resizing, margins, and how inner plot coordinates determine where each chart draws its marks. |
+| [Custom Labels](https://jingcai86.github.io/modern-charts/#/guide/custom-labels) | Labels & Layout | — | Universal `<mc-label>` formatters, Pretext measurement and wrapping, SVG and `<foreignObject>` rendering, icons, badges, and `labelRenderer`. |
+| [Label Truncation & Overflow (`<mc-truncate>`)](https://jingcai86.github.io/modern-charts/#/guide/truncation) | Labels & Layout | — | `<mc-truncate>`; Pretext measurement; ellipsis truncation and wrapping; character caps; text rotation; full-text overflow tooltips. |
+| [Dynamic Updates & Streaming](https://jingcai86.github.io/modern-charts/#/guide/dynamic-updates) | Data & Interaction | — | 1-second sliding-window streaming; 10-chart tabbed dataset playground with animated add, remove, randomize, and empty-state toggles (remembering the active chart tab in `localStorage`); batched `setConfig()`; and React/Vue snippets. |
+| [Loading & Empty States (`<mc-chart-state>`)](https://jingcai86.github.io/modern-charts/#/guide/chart-state) | Data & Interaction | `Default: true ↗` | Lazy-loaded `<mc-chart-state>` overlay with smooth entry/exit and `loading` ↔ `empty` transitions, `features.chartState: false` opt-out, custom `slot="loading"` and `slot="empty"`, CSS `::part()` hooks, and `mc-state-change`. |
+| [Unified Tooltips (`<mc-tooltip>`)](https://jingcai86.github.io/modern-charts/#/guide/tooltips) | Data & Interaction | `Default: true ↗` | Lazy-loaded built-in `<mc-tooltip>`, `features.tooltip: false` opt-out, custom `slot="tooltip"` UI receiving item and legend lifecycles (`target: 'item' \| 'legend'`), custom formatter and DOM/HTML renderers, `<template>`, and `::part()` styling. |
+| [Events & Interactions](https://jingcai86.github.io/modern-charts/#/guide/events) | Data & Interaction | — | `chart.on()` and composed custom DOM events across items, axes, legends, markers, titles, zoom controls, and canvas. |
+| [Feature Bootstrapping & Lazy Loading](https://jingcai86.github.io/modern-charts/#/guide/bootstrapping) | Optional Features | — | Interactive registration playground for `features.zoom`, `features.csvExport`, `features.selection`, `features.chartState`, and `features.tooltip` across full-library and standalone chart entry points. |
+| [Zoom Controls & Viewport Lock](https://jingcai86.github.io/modern-charts/#/guide/view-zoom) | Optional Features | `Default: false ↗` | Opt-in viewport zoom and pan across all ten chart types, custom toolbar icons and extra action slots, wheel/brush/slider roaming, and programmatic `chart.toggleZoom()` locking. |
+| [Customizable CSV Data Export](https://jingcai86.github.io/modern-charts/#/guide/csv-export) | Optional Features | `Default: false ↗` | Opt-in RFC 4180 CSV serialization across all ten chart types (`chart.toCsv()`, `chart.exportCsv()`), custom columns, headers, value formatters, filenames, custom serializers, and `mc-export`. |
+| [Interactive Item Selection](https://jingcai86.github.io/modern-charts/#/guide/selection) | Optional Features | `Default: false ↗` | Opt-in single-select and multi-select item selection across all ten chart types with pointer and keyboard support, visual highlighting, and `mc-selection-change`. |
+| [Accessibility, ARIA & Static Charts](https://jingcai86.github.io/modern-charts/#/guide/accessibility) | Accessibility & Localization | — | Keyboard navigation, screen-reader labels, live announcements, hidden data-table fallback, reduced motion, and `isInteractive` / `isFocusable`. |
+| [Internationalization (i18n)](https://jingcai86.github.io/modern-charts/#/guide/i18n) | Accessibility & Localization | — | Locale-aware numbers, percentages, currency and dates; timezones; translated messages and ARIA; RTL labels and legends. |
 
 For responsive container measurements, margins, and plot coordinates, see the [AutoSize reference](AutoSize).
 
