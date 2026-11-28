@@ -1,8 +1,14 @@
 # Feature Bootstrapping
 
-`modern-charts` splits optional runtime capabilities into independent lazy chunks so applications only download the features they use.
+`modern-charts` splits optional runtime capabilities into independent lazy chunks so the browser only downloads the code your application needs and saves runtime memory by skipping controllers, listeners, and internal Shadow DOM hosts for unused features.
 
 ![Modular Feature Bootstrapping and Async Chunks](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/feature-bootstrapping.svg)
+
+## Why bootstrap features on demand?
+
+- **Download only what the browser needs**: Disabled features never trigger a browser download or JavaScript parse/compile cost. Each enabled capability downloads once as an independent async chunk.
+- **Save runtime memory & DOM overhead**: Skipping unused features avoids allocating per-chart state machines, event listeners, and internal Shadow DOM elements across multi-chart dashboards (for example, `tooltip: false` skips mounting the chart-owned item and legend `<mc-tooltip>` custom element hosts on every chart instance).
+- **Lean defaults, full control**: `zoom`, `csvExport`, and `selection` default to `false` so standard charts pay zero network or memory overhead for them, while `chartState` and `tooltip` default to `true` and can be set to `false` when your application uses custom UI (such as `slot="tooltip"` or page-level skeletons).
 
 ## Registration options
 
