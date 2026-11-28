@@ -4,7 +4,11 @@
 
 ## The same chart with AutoSize on and off
 
-![The grouped sales bars and their legend at 600 px and after the container narrows to 360 px. With AutoSize on, the plot narrows and the legend goes from one row to two. With AutoSize off, the original chart and its one-row legend fit at 60% scale.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-comparison.svg?v=grouped-bars)
+![Before resizing: grouped sales bars and single-row legend at 600 by 320 pixels.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-before.svg)
+
+| After resizing · `autoSize: true` | After resizing · `autoSize: false` |
+| --- | --- |
+| ![After resizing to 360 by 320 with AutoSize on: 280 by 184 plot, 36 px bars, and 2 legend rows.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-on.svg) | ![After resizing to 360 by 320 with AutoSize off: saved 600 by 320 viewBox scaled to 60%.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-off.svg) |
 
 | State | CSS box | SVG `viewBox` | Plot dimensions in SVG coordinates | Legend rows |
 | --- | --- | --- | --- | --- |
@@ -16,11 +20,15 @@ Both modes measure the host on the first render. With AutoSize on, `ResizeObserv
 
 ## What the chart calculates first
 
-![Flowchart from initial render, manual resize or an observed size change through SVG dimensions, margins, plot dimensions, scales, and bar geometry. The drawing stage lays out the axes and bars, measures the legend labels, packs the entries into rows, and draws the legend.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-flow.svg?v=grouped-bars)
+| 1. Resize trigger & observer check | 2. Eight-step layout & legend pipeline |
+| --- | --- |
+| ![Decision flow from initial render or container resize through the autoSize and ResizeObserver check.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-flow-trigger.svg) | ![Eight-step layout and legend calculation pipeline.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-flow-steps.svg) |
 
 The chart follows this order on each redraw. The bottom margin reserves the legend slot during sizing. The legend measures its text and packs the entries when the chart draws the legend layer.
 
-![Annotated 360 × 320 SVG of the same grouped bar chart. The 280 × 184 plot starts at SVG (50, 24) and contains six bars. Two legend rows sit below the X axis in the labeled bottom margin.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-anatomy.svg?v=grouped-bars)
+| Plot & margin geometry (`360 × 320`) | Band width, Pretext cap & legend packing |
+| --- | --- |
+| ![Annotated 360 by 320 SVG of the grouped bar chart with 280 by 184 plot at origin (50, 24) and two legend rows in the 112 px bottom margin.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-anatomy-plot.svg) | ![Category band math (36 px per bar), 110 px Pretext two-line label width cap, and 256 px available per legend row.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-anatomy-legend.svg) |
 
 1. **Resolve the outer size.** The example takes its width and height from the host, so its measured 360 × 320 size becomes the SVG `viewBox`.
 2. **Reserve margins and find the plot.** The margins are top 24, right 30, bottom 112, and left 50. The plot starts at SVG `(50, 24)` and measures `360 − 50 − 30 = 280` by `320 − 24 − 112 = 184`. The bottom margin leaves 24 units for the X axis, 80 for the legend slot, and 8 below it.
