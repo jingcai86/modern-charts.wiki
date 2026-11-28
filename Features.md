@@ -9,7 +9,7 @@
 
 ## Feature pages
 
-| Feature area | Default | Summary | Wiki page |
+| Feature area | Default bootstrap included | Summary | Wiki page |
 | --- | --- | --- | --- |
 | **Feature Bootstrapping** | — | Control lazy browser downloads for optional feature chunks at registration. | [Feature Bootstrapping](Feature-Bootstrapping) |
 | **Chart Components** | — | Data shapes, default layer pipelines, subpaths, and SSR mounting for all 10 charts. | [Chart Components](Chart-Components) |

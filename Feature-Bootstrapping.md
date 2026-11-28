@@ -26,7 +26,7 @@ Top-level shorthands (`registerBarChart({ zoom: true, tooltip: false })`) are al
 
 ## Feature matrix
 
-| Feature key | Default | Lazy chunk | Behavior when disabled (`false`) | Documentation |
+| Feature key | Default bootstrap included | Lazy chunk | Behavior when disabled (`false`) | Documentation |
 | --- | --- | --- | --- | --- |
 | `features.zoom` | `false` | `chart-view-controller` | Skips zoom/pan/brush/slider controller and hides `.mc-view-controls`. | [Viewport Zoom and Pan](Viewport-Zoom-and-Pan) |
 | `features.csvExport` | `false` | `csv-export` | `chart.toCsv()` returns `""`; `chart.exportCsv()` returns an empty payload without downloading. | [CSV Data Export](CSV-Data-Export) |
