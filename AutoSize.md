@@ -9,6 +9,7 @@
 | After resizing · `autoSize: true` | After resizing · `autoSize: false` |
 | --- | --- |
 | ![After resizing to 360 by 320 with AutoSize on: 280 by 184 plot, 36 px bars, and 2 legend rows.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-on.svg) | ![After resizing to 360 by 320 with AutoSize off: saved 600 by 320 viewBox scaled to 60%.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-off.svg) |
+| ![Animated width slider resizing between 600 and 360 px with AutoSize on.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-resize-on.gif) | ![Animated width slider resizing between 600 and 360 px with AutoSize off.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-resize-off.gif) |
 
 | State | CSS box | SVG `viewBox` | Plot dimensions in SVG coordinates | Legend rows |
 | --- | --- | --- | --- | --- |
