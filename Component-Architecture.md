@@ -144,7 +144,7 @@ That example uses the bar chart's built-in layer names. Select the pipeline for 
 
 ## Learn more
 
-- [Custom Layers guide](https://jingcai86.github.io/modern-charts/#/guide/custom-layers)
+- [Custom Layers guide](https://jingcai86.github.io/modern-charts/#/guide/layers)
 - [Universal Labels guide](https://jingcai86.github.io/modern-charts/#/guide/custom-labels)
 - [Tooltips guide](https://jingcai86.github.io/modern-charts/#/guide/tooltips)
 - [Patterns and Gradients guide](https://jingcai86.github.io/modern-charts/#/guide/patterns)

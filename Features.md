@@ -12,7 +12,7 @@
 | Feature area | Default bootstrap included | Summary | Wiki page |
 | --- | --- | --- | --- |
 | **Feature Bootstrapping** | — | Control lazy browser downloads for optional feature chunks at registration. | [Feature Bootstrapping](Feature-Bootstrapping) |
-| **Chart Components** | — | Data shapes, default layer pipelines, subpaths, and SSR mounting for all 16 charts (10 Stable + 6 Beta). | [Chart Components](Chart-Components) |
+| **Chart Components** | — | Data shapes, default layer pipelines, subpaths, and SSR mounting for Stable and Beta charts. | [Chart Components](Chart-Components) |
 | **Tooltips & `slot="tooltip"`** | `true` | Lazy `<mc-tooltip>`, custom `slot="tooltip"`, and item vs. legend target events. | [Tooltips](Tooltips) |
 | **Loading & Empty States** | `true` | Lazy `<mc-chart-state>` overlay, smooth entry/exit transitions, custom slots, and `mc-state-change`. | [Loading and Empty States](Loading-and-Empty-States) |
 | **Viewport Zoom & Pan** | `false` | Opt-in wheel/drag/brush/slider roaming, custom toolbar slots, and `chart.toggleZoom()`. | [Viewport Zoom and Pan](Viewport-Zoom-and-Pan) |

@@ -12,7 +12,7 @@ Reference material for the chart library and Studio. For installation, a working
 | --- | --- |
 | [Features](Features) | Why D3 and Pretext, and a quick index of all library capabilities. |
 | [Feature Bootstrapping](Feature-Bootstrapping) | Registration options and lazy chunks for `zoom`, `csvExport`, `selection`, `chartState`, and `tooltip`. |
-| [Chart Components](Chart-Components) | All 16 chart types (10 Stable + 6 Beta), data shapes, default layers, package entry points, lazy loading, and SSR. |
+| [Chart Components](Chart-Components) | Stable and Beta charts, data shapes, default layers, package entry points, lazy loading, and SSR. |
 | [Tooltips](Tooltips) | Lazy `<mc-tooltip>`, custom `slot="tooltip"`, and item vs. legend tooltip lifecycles. |
 | [Loading and Empty States](Loading-and-Empty-States) | Lazy `<mc-chart-state>` overlay, smooth transitions, custom `loading`/`empty` slots, and `mc-state-change`. |
 | [Viewport Zoom and Pan](Viewport-Zoom-and-Pan) | Opt-in viewport zoom, pan, brush, range slider, custom toolbar slots, and `chart.toggleZoom()`. |
