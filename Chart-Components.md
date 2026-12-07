@@ -1,25 +1,31 @@
 # Chart Components
 
-modern-charts provides ten chart Web Components. Each has a chart-specific data model and a configurable rendering pipeline, with shared controls for themes, labels, tooltips, animation, accessibility, and internationalization.
+modern-charts provides sixteen chart Web Components (10 **Stable** and 6 **Beta**). Each has a chart-specific data model and a configurable rendering pipeline, with shared controls for themes, labels, tooltips, animation, accessibility, and internationalization.
 
-![modern-charts gallery of 10 chart Web Components](https://raw.githubusercontent.com/jingcai86/modern-charts/main/assets/hero-gallery.png)
+![modern-charts gallery of chart Web Components](https://raw.githubusercontent.com/jingcai86/modern-charts/main/assets/hero-gallery.png)
 
 Open a chart in Studio to inspect its data, edit its configuration, toggle rendering layers, and inspect events. Shared controls are shown according to the chart's supported capabilities; an available option can also depend on which layers are enabled.
 
 ## Chart reference
 
-| Component and source | Data shape | Selected capabilities | Playground |
-| --- | --- | --- | --- |
-| [`<mc-line-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-line-chart.ts) | Series with `id` and `data: [{ x, y }]`; `y` can be `null`. | Multiple series, curves, optional areas, stacking, null handling, point labels, slice tooltips, markers, and viewport zoom/pan. | [Line and area](https://jingcai86.github.io/modern-charts/#/chart/line) |
-| [`<mc-bar-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-bar-chart.ts) | Records selected by `indexBy`, with numeric series named in `keys`. | Grouped or stacked bars, vertical/horizontal layout, reverse order, bar sizing, outer labels, markers, and viewport zoom/pan. | [Bar](https://jingcai86.github.io/modern-charts/#/chart/bar) |
-| [`<mc-pie-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-pie-chart.ts) | `{ id, value, label?, color? }[]`. | Pie, donut, and rose layouts; angle ranges; sorting; hover offset; arc labels; link labels; and a center summary. | [Pie and donut](https://jingcai86.github.io/modern-charts/#/chart/pie) |
-| [`<mc-heatmap-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-heatmap-chart.ts) | Rows with `id` and `data: [{ x, y }]`; `x` names a column and `y` holds its value or `null`. | Color scales, rectangular or circular cells, independent row/column padding, value-based sizing, square cells, empty-cell styling, and a color legend. | [Heatmap](https://jingcai86.github.io/modern-charts/#/chart/heatmap) |
-| [`<mc-radar-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-radar-chart.ts) | Records selected by `indexBy`, with numeric series named in `keys`. | Circular or polygon grids, split-area shading, rotation, filled series, blend modes, dots, dot labels, and legends. | [Radar](https://jingcai86.github.io/modern-charts/#/chart/radar) |
-| [`<mc-sunburst-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-sunburst-chart.ts) | A hierarchy with `name`, optional `value`, and optional `children`. | Radial partitions, angle ranges, parent color inheritance, label orientation, focus highlighting, drilldown, and a center summary. | [Sunburst](https://jingcai86.github.io/modern-charts/#/chart/sunburst) |
-| [`<mc-sankey-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-sankey-chart.ts) | `{ nodes: [{ id }], links: [{ source, target, value }] }`. | Directed acyclic flows, horizontal/vertical layout, node alignment, curved gradient links, adjacency/trajectory focus, labels, and viewport zoom/pan. | [Sankey](https://jingcai86.github.io/modern-charts/#/chart/sankey) |
-| [`<mc-scatter-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-scatter-chart.ts) | Series with `id` and `data: [{ x, y, size? }]`. | Bubble sizing, symbol shapes and rotation, deterministic jitter, nearest-point interaction, regression trendlines, clipping, markers, and viewport zoom/pan. | [Scatter and bubble](https://jingcai86.github.io/modern-charts/#/chart/scatter) |
-| [`<mc-treemap-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-treemap-chart.ts) | A hierarchy with `name`, optional `value`, and optional `children`. | Squarify, resquarify, binary, slice, dice, and slice-dice tiling; parent headers; label orientation; color grouping; and subtree drilldown. | [Treemap](https://jingcai86.github.io/modern-charts/#/chart/treemap) |
-| [`<mc-gauge-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-gauge-chart.ts) | A gauge datum, or an array of gauge data; fields include `value`, `min`, `max`, `label`, `unit`, `target`, and `bands`. | Track and value arcs, colored bands, major/minor ticks, pointer styles, a target indicator, center labels, and a legend. | [Gauge](https://jingcai86.github.io/modern-charts/#/chart/gauge) |
+| Component and source | Status | Data shape | Selected capabilities | Playground |
+| --- | --- | --- | --- | --- |
+| [`<mc-bar-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-bar-chart.ts) | Stable | Records selected by `indexBy`, with numeric series named in `keys`. | Grouped or stacked bars, vertical/horizontal layout, reverse order, bar sizing, outer labels, markers, and viewport zoom/pan. | [Bar](https://jingcai86.github.io/modern-charts/#/chart/bar) |
+| [`<mc-line-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-line-chart.ts) | Stable | Series with `id` and `data: [{ x, y }]`; `y` can be `null`. | Multiple series, curves, optional areas, stacking, null handling, point labels, slice tooltips, markers, and viewport zoom/pan. | [Line and area](https://jingcai86.github.io/modern-charts/#/chart/line) |
+| [`<mc-pie-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-pie-chart.ts) | Stable | `{ id, value, label?, color? }[]`. | Pie, donut, and rose layouts; angle ranges; sorting; hover offset; arc labels; link labels; and a center summary. | [Pie and donut](https://jingcai86.github.io/modern-charts/#/chart/pie) |
+| [`<mc-heatmap-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-heatmap-chart.ts) | Stable | Rows with `id` and `data: [{ x, y }]`; `x` names a column and `y` holds its value or `null`. | Color scales, rectangular or circular cells, independent row/column padding, value-based sizing, square cells, empty-cell styling, and a color legend. | [Heatmap](https://jingcai86.github.io/modern-charts/#/chart/heatmap) |
+| [`<mc-radar-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-radar-chart.ts) | Stable | Records selected by `indexBy`, with numeric series named in `keys`. | Circular or polygon grids, split-area shading, rotation, filled series, blend modes, dots, dot labels, and legends. | [Radar](https://jingcai86.github.io/modern-charts/#/chart/radar) |
+| [`<mc-sunburst-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-sunburst-chart.ts) | Stable | A hierarchy with `name`, optional `value`, and optional `children`. | Radial partitions, angle ranges, parent color inheritance, label orientation, focus highlighting, drilldown, and a center summary. | [Sunburst](https://jingcai86.github.io/modern-charts/#/chart/sunburst) |
+| [`<mc-sankey-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-sankey-chart.ts) | Stable | `{ nodes: [{ id }], links: [{ source, target, value }] }`. | Directed acyclic flows, horizontal/vertical layout, node alignment, curved gradient links, adjacency/trajectory focus, labels, and viewport zoom/pan. | [Sankey](https://jingcai86.github.io/modern-charts/#/chart/sankey) |
+| [`<mc-scatter-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-scatter-chart.ts) | Stable | Series with `id` and `data: [{ x, y, size? }]`. | Bubble sizing, symbol shapes and rotation, deterministic jitter, nearest-point interaction, regression trendlines, clipping, markers, and viewport zoom/pan. | [Scatter and bubble](https://jingcai86.github.io/modern-charts/#/chart/scatter) |
+| [`<mc-treemap-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-treemap-chart.ts) | Stable | A hierarchy with `name`, optional `value`, and optional `children`. | Squarify, resquarify, binary, slice, dice, and slice-dice tiling; parent headers; label orientation; color grouping; and subtree drilldown. | [Treemap](https://jingcai86.github.io/modern-charts/#/chart/treemap) |
+| [`<mc-gauge-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-gauge-chart.ts) | Stable | A gauge datum, or an array of gauge data; fields include `value`, `min`, `max`, `label`, `unit`, `target`, and `bands`. | Track and value arcs, colored bands, major/minor ticks, pointer styles, a target indicator, center labels, and a legend. | [Gauge](https://jingcai86.github.io/modern-charts/#/chart/gauge) |
+| [`<mc-candlestick-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-candlestick-chart.ts) | Beta | `{ date, open, high, low, close, volume? }[]`. | Financial OHLC wicks and bodies, configurable bullish/bearish colors, hollow-up style, markers, all-four-value tooltips, and viewport zoom/pan. | [Candlestick](https://jingcai86.github.io/modern-charts/#/chart/candlestick) |
+| [`<mc-tree-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-tree-chart.ts) | Beta | A hierarchy with `name`, optional `value`, `collapsed?`, and `children?`. | Horizontal, vertical, and radial node-link trees; curved or polyline edges; interactive expand/collapse; initial depth; and ancestor/descendant focus. | [Tree](https://jingcai86.github.io/modern-charts/#/chart/tree) |
+| [`<mc-funnel-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-funnel-chart.ts) | Beta | `{ id, label?, value, color? }[]`. | Ordered vertical or horizontal conversion stages, Nivo-style shape blending, step/overall conversion rates, hover expansion, and explicit zero-stage handling. | [Funnel](https://jingcai86.github.io/modern-charts/#/chart/funnel) |
+| [`<mc-chord-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-chord-chart.ts) | Beta | `{ keys: string[], matrix: number[][], colors?: string[] }`. | Circular N × N transfer flows, asymmetric tapered or directional arrow ribbons, configurable ribbon color modes, sorting, and group hover/focus highlighting. | [Chord](https://jingcai86.github.io/modern-charts/#/chart/chord) |
+| [`<mc-circle-packing-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-circle-packing-chart.ts) | Beta | A hierarchy with `name`, optional `value`, and optional `children`. | Nested proportional packed circles, leaves-only mode, depth/branch/node color modes, radius-aware Pretext labels, and click-to-zoom group focus. | [Circle Packing](https://jingcai86.github.io/modern-charts/#/chart/circle-packing) |
+| [`<mc-bump-chart>`](https://github.com/jingcai86/modern-charts/blob/main/src/charts/mc-bump-chart.ts) | Beta | Series with `id` and `data: [{ x, y }]`; `y` is a rank or `null`. | Rank trajectories (rank 1 at top or reversed), smooth S-curve or linear interpolation, gap-preserving nulls, shared-coordinate ties, series highlight, and start/end labels. | [Bump](https://jingcai86.github.io/modern-charts/#/chart/bump) |
 
 The [TypeScript data definitions](https://github.com/jingcai86/modern-charts/blob/main/src/core/types.ts) describe the complete input shapes and optional fields. Studio examples provide working configurations for each chart.
 
@@ -39,6 +45,12 @@ These are the exact layer names and order returned by each chart's `defaultLayer
 | Scatter | `grid`, `markers`, `axes`, `trendline`, `nodes`, `labels`, `legends` |
 | Treemap | `tiles`, `labels`, `legends` |
 | Gauge | `track`, `bands`, `valueArc`, `ticks`, `needle`, `center`, `legends` |
+| Candlestick *(Beta)* | `grid`, `axes`, `candles`, `markers`, `legends` |
+| Tree *(Beta)* | `links`, `nodes`, `labels`, `legends` |
+| Funnel *(Beta)* | `stages`, `labels`, `legends` |
+| Chord *(Beta)* | `ribbons`, `arcs`, `labels`, `legends` |
+| Circle Packing *(Beta)* | `circles`, `labels`, `legends` |
+| Bump *(Beta)* | `grid`, `axes`, `lines`, `points`, `labels`, `legends` |
 
 Set `chart.config.layers` to choose or reorder built-in layers and insert custom render functions. This replaces the default list. Chart headings, tooltip hosts, loading/empty overlays, and viewport controls are managed separately by the base chart.
 
@@ -50,7 +62,7 @@ See [Component Architecture](Component-Architecture) and the [Custom Layers guid
 import 'modern-charts/bar'; // Registers <mc-bar-chart> and its required shared elements.
 ```
 
-The other chart entry points are `modern-charts/line`, `/pie`, `/heatmap`, `/radar`, `/sunburst`, `/sankey`, `/scatter`, `/treemap`, and `/gauge`.
+The other Stable chart entry points are `modern-charts/line`, `/pie`, `/heatmap`, `/radar`, `/sunburst`, `/sankey`, `/scatter`, `/treemap`, and `/gauge`. Beta chart entry points are `/candlestick`, `/tree`, `/funnel`, `/chord`, `/circle-packing`, and `/bump`.
 
 ```js
 import 'modern-charts';      // Registers all chart and shared components.

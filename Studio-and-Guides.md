@@ -1,6 +1,6 @@
 # Studio and Guides
 
-The [live Studio](https://jingcai86.github.io/modern-charts/) provides a chart gallery, a dedicated playground for each of the ten chart types, and interactive documentation guides.
+The [live Studio](https://jingcai86.github.io/modern-charts/) provides a chart gallery, a dedicated playground for each of the 16 chart types (10 **Stable** + 6 **Beta**), and interactive documentation guides.
 
 ![Studio chart playground](https://raw.githubusercontent.com/jingcai86/modern-charts/main/assets/studio-playground.png)
 
@@ -8,7 +8,7 @@ The [live Studio](https://jingcai86.github.io/modern-charts/) provides a chart g
 
 The home route, [`#/`](https://jingcai86.github.io/modern-charts/#/), has two tabs:
 
-- **Chart Types** contains ten SVG chart previews with interactions and animation disabled. Each card is a link named by its chart title. Select a card or focus it and press Enter to open the playground.
+- **Chart Types** contains 16 SVG chart previews (10 **Stable** charts followed by 6 **Beta** charts) with interactions and animation disabled. Each card displays a `Stable` or `Beta` status tag and is a link named by its chart title and status. Select a card or focus it and press Enter to open the playground.
 - **Guides & Resources** organizes all eighteen interactive guides into six collapsible topic groups (**Integrations & Extensions**, **Colors, Patterns & Gradients**, **Labels & Layout**, **Data & Interaction**, **Optional Features**, and **Accessibility & Localization**) plus **Resources** for the [AI Context (`llms.txt`) resource](https://jingcai86.github.io/modern-charts/llms.txt).
 
 The Studio remembers both the selected home tab and which guide topic groups you have opened or closed in `localStorage`, keeping the home **Guides & Resources** view and the top-right pages dropdown synchronized across visits.
@@ -68,9 +68,9 @@ Guides for bootstrap-controlled features display a clickable **`Default bootstra
 | [Unified Tooltips (`<mc-tooltip>`)](https://jingcai86.github.io/modern-charts/#/guide/tooltips) | Data & Interaction | `Default bootstrap included: true ↗` | Lazy-loaded built-in `<mc-tooltip>`, `features.tooltip: false` opt-out, custom `slot="tooltip"` UI receiving item and legend lifecycles (`target: 'item' \| 'legend'`), custom formatter and DOM/HTML renderers, `<template>`, and `::part()` styling. |
 | [Events & Interactions](https://jingcai86.github.io/modern-charts/#/guide/events) | Data & Interaction | — | `chart.on()` and composed custom DOM events across items, axes, legends, markers, titles, zoom controls, and canvas. |
 | [Feature Bootstrapping & Lazy Loading](https://jingcai86.github.io/modern-charts/#/guide/bootstrapping) | Optional Features | — | Interactive registration playground for `features.zoom`, `features.csvExport`, `features.selection`, `features.chartState`, and `features.tooltip` across full-library and standalone chart entry points. |
-| [Zoom Controls & Viewport Lock](https://jingcai86.github.io/modern-charts/#/guide/view-zoom) | Optional Features | `Default bootstrap included: false ↗` | Opt-in viewport zoom and pan across all ten chart types, custom toolbar icons and extra action slots, wheel/brush/slider roaming, and programmatic `chart.toggleZoom()` locking. |
-| [Customizable CSV Data Export](https://jingcai86.github.io/modern-charts/#/guide/csv-export) | Optional Features | `Default bootstrap included: false ↗` | Opt-in RFC 4180 CSV serialization across all ten chart types (`chart.toCsv()`, `chart.exportCsv()`), custom columns, headers, value formatters, filenames, custom serializers, and `mc-export`. |
-| [Interactive Item Selection](https://jingcai86.github.io/modern-charts/#/guide/selection) | Optional Features | `Default bootstrap included: false ↗` | Opt-in single-select and multi-select item selection across all ten chart types with pointer and keyboard support, visual highlighting, and `mc-selection-change`. |
+| [Zoom Controls & Viewport Lock](https://jingcai86.github.io/modern-charts/#/guide/view-zoom) | Optional Features | `Default bootstrap included: false ↗` | Opt-in viewport zoom and pan across all 16 chart types, custom toolbar icons and extra action slots, wheel/brush/slider roaming, and programmatic `chart.toggleZoom()` locking. |
+| [Customizable CSV Data Export](https://jingcai86.github.io/modern-charts/#/guide/csv-export) | Optional Features | `Default bootstrap included: false ↗` | Opt-in RFC 4180 CSV serialization across all 16 chart types (`chart.toCsv()`, `chart.exportCsv()`), custom columns, headers, value formatters, filenames, custom serializers, and `mc-export`. |
+| [Interactive Item Selection](https://jingcai86.github.io/modern-charts/#/guide/selection) | Optional Features | `Default bootstrap included: false ↗` | Opt-in single-select and multi-select item selection across all 16 chart types with pointer and keyboard support, visual highlighting, and `mc-selection-change`. |
 | [Accessibility, ARIA & Static Charts](https://jingcai86.github.io/modern-charts/#/guide/accessibility) | Accessibility & Localization | — | Keyboard navigation, screen-reader labels, live announcements, hidden data-table fallback, reduced motion, and `isInteractive` / `isFocusable`. |
 | [Internationalization (i18n)](https://jingcai86.github.io/modern-charts/#/guide/i18n) | Accessibility & Localization | — | Locale-aware numbers, percentages, currency and dates; timezones; translated messages and ARIA; RTL labels and legends. |
 

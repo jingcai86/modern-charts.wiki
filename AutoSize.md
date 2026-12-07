@@ -113,7 +113,7 @@ Use this in an app with a JavaScript bundler. Switch the container width with th
 </script>
 ```
 
-All ten charts support `autoSize: true`, the HTML `auto-size` attribute, and the `chart.autoSize` property. The configuration value takes precedence over the HTML attribute. The library default is off. Give the host or its container a measurable CSS width and height.
+All 16 charts support `autoSize: true`, the HTML `auto-size` attribute, and the `chart.autoSize` property. The configuration value takes precedence over the HTML attribute. The library default is off. Give the host or its container a measurable CSS width and height.
 
 ## How width and height are resolved
 
@@ -162,6 +162,12 @@ On render, the shared layout passes the plot dimensions into the chart's model. 
 | Treemap | D3 tiles the hierarchy into rectangles using the plot width and the height available below any drilldown breadcrumb. Tile padding and parent headers reserve space within the layout. |
 | Sankey | The flow direction sets which plot dimension is used to space stages. The cross-axis span and node padding determine the scale for node and link thickness. |
 | Gauge | A scale maps values to angles in the configured sweep. The radius accounts for the available width and height, arc sweep, bands, and subtitle. The model centers the gauge horizontally and chooses its vertical position from the occupied height. |
+| Candlestick *(Beta)* | A band scale spaces each time period across the plot width, while a padded price scale maps high-low wicks and open-close candle bodies vertically. |
+| Tree *(Beta)* | Nodes and parent-child links spread along the horizontal, vertical, or radial hierarchy layout with room reserved for branch and leaf labels. |
+| Funnel *(Beta)* | Ordered stages span the primary axis with configurable spacing, while segment widths scale symmetrically around the plot center by value (or swap axes in horizontal layout). |
+| Chord *(Beta)* | Category arcs form a ring centered on the plot midpoint, sized from the smaller plot dimension, with ribbons spanning between arcs inside the inner radius. |
+| Circle Packing *(Beta)* | The hierarchy is packed into nested circles centered in the plot. Clicking a group scales and centers that circle, reserving top space for the zoom breadcrumb. |
+| Bump *(Beta)* | Ordered steps spread across the X point scale. Ranks map top-to-bottom on the Y scale (rank 1 at top by default), reserving side margins for optional start and end series labels. |
 
 ## Related documentation
 

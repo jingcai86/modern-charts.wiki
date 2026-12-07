@@ -1,6 +1,6 @@
 # AI Context
 
-`modern-charts` includes machine-readable documentation for LLMs and coding agents in [`apps/context/`](https://github.com/jingcai86/modern-charts/tree/main/apps/context). The catalog describes chart selection, data shapes, imports, configuration fields, supported attributes, rendering layers, and examples for all ten chart types.
+`modern-charts` includes machine-readable documentation for LLMs and coding agents in [`apps/context/`](https://github.com/jingcai86/modern-charts/tree/main/apps/context). The catalog describes chart selection, data shapes, imports, configuration fields, supported attributes, rendering layers, and examples for all 16 chart types (10 Stable + 6 Beta).
 
 The library build copies these files into `dist/context/` for the npm package. The Studio build publishes them at the root of the [GitHub Pages site](https://jingcai86.github.io/modern-charts/).
 
@@ -14,7 +14,7 @@ The library build copies these files into `dist/context/` for the npm package. T
 | Per-chart specifications | [`charts/`](https://github.com/jingcai86/modern-charts/tree/main/apps/context/charts) | [Bar example](https://jingcai86.github.io/modern-charts/charts/bar.md), [line example](https://jingcai86.github.io/modern-charts/charts/line.md), [Sankey example](https://jingcai86.github.io/modern-charts/charts/sankey.md) |
 | JSON schema catalog | [`charts.schema.json`](https://github.com/jingcai86/modern-charts/blob/main/apps/context/charts.schema.json) | [Live JSON schema](https://jingcai86.github.io/modern-charts/charts.schema.json) |
 
-Per-chart documents cover `bar`, `line`, `pie`, `heatmap`, `radar`, `sunburst`, `sankey`, `scatter`, `treemap`, and `gauge`.
+Per-chart documents cover the 10 Stable charts (`bar`, `line`, `pie`, `heatmap`, `radar`, `sunburst`, `sankey`, `scatter`, `treemap`, `gauge`) and 6 Beta charts (`candlestick`, `tree`, `funnel`, `chord`, `circle-packing`, `bump`).
 
 ## Recommended reading order
 
@@ -41,6 +41,6 @@ In each [Studio chart playground](Studio-and-Guides), **Copy AI Context** copies
 
 ## Keeping the catalog aligned
 
-`npm run sync:context` reads each chart's implemented `defaultLayers` getter and synchronizes the corresponding layer list in `charts.schema.json`. CI runs this synchronization for all ten chart entries and reports the result. This check specifically covers default layer lists; changes to configuration APIs, examples, and prose also require documentation review.
+`npm run sync:context` reads each chart's implemented `defaultLayers` getter and synchronizes the corresponding layer list in `charts.schema.json`. CI runs this synchronization for all 16 chart entries and reports the result. This check specifically covers default layer lists; changes to configuration APIs, examples, and prose also require documentation review.
 
 The references support the rendering APIs described in [Chart Components](Chart-Components), [Component Architecture](Component-Architecture), [Features](Features), and [Internationalization](Internationalization). See [Studio and Guides](Studio-and-Guides) for live examples, or return to [Home](Home).

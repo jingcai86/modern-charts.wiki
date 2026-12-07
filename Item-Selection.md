@@ -1,6 +1,6 @@
 # Item Selection
 
-Single-select and multi-select item selection across all ten chart types is loaded on demand when `features.selection: true` is enabled at registration (`default: false`).
+Single-select and multi-select item selection across all 16 chart types is loaded on demand when `features.selection: true` is enabled at registration (`default: false`).
 
 ![Animated multi-select item selection and mc-selection-change event](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/item-selection.gif)
 

@@ -4,9 +4,9 @@ Every `<mc-*-chart>` element supports live post-render updates without recreatin
 
 ![Animated keyed data transitions for adding, randomizing, and removing data points](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/data-transitions.gif)
 
-## Keyed data transitions across all 10 charts
+## Keyed data transitions across all 16 charts
 
-Assigning `chart.data = nextData` or `chart.setConfig({ ...chart.config, data: nextData })` retains keyed SVG item groups (`joinChartItems`) and smoothly animates entering, updating, reordered, and exiting marks across all ten chart types:
+Assigning `chart.data = nextData` or `chart.setConfig({ ...chart.config, data: nextData })` retains keyed SVG item groups (`joinChartItems`) and smoothly animates entering, updating, reordered, and exiting marks across all 16 chart types:
 
 | Chart | Transition behavior on add / remove / update |
 | --- | --- |
@@ -20,6 +20,12 @@ Assigning `chart.data = nextData` or `chart.setConfig({ ...chart.config, data: n
 | **Scatter** | Keyed points glide to new coordinates and bubble radii while entering/exiting circles scale smoothly. |
 | **Treemap** | Rectangular tiles morph layout bounds and colors as hierarchy values or nodes change. |
 | **Gauge** | Value arcs and pointers (`needle`, `pin`, `triangle`) sweep from their displayed angles across single- and multi-series updates. |
+| **Candlestick *(Beta)*** | Wicks and open-close bodies morph positions, heights, and bullish/bearish fills across period updates. |
+| **Tree *(Beta)*** | Nodes and parent-child curves glide smoothly across expand/collapse toggles and layout changes. |
+| **Funnel *(Beta)*** | Stage trapezoids/curves morph widths and heights smoothly as conversion counts update, including zero-value slivers. |
+| **Chord *(Beta)*** | Category arcs and asymmetric/directed ribbons smoothly interpolate angular spans across matrix updates. |
+| **Circle Packing *(Beta)*** | Nested circles morph radii and centers across hierarchy updates and click-to-zoom group focus transitions. |
+| **Bump *(Beta)*** | Rank trajectory curves and point markers smoothly transition across rank shifts, ties, and missing-rank gaps. |
 
 ## Motion presets and layer streaming
 

@@ -12,13 +12,13 @@
 | Feature area | Default bootstrap included | Summary | Wiki page |
 | --- | --- | --- | --- |
 | **Feature Bootstrapping** | — | Control lazy browser downloads for optional feature chunks at registration. | [Feature Bootstrapping](Feature-Bootstrapping) |
-| **Chart Components** | — | Data shapes, default layer pipelines, subpaths, and SSR mounting for all 10 charts. | [Chart Components](Chart-Components) |
+| **Chart Components** | — | Data shapes, default layer pipelines, subpaths, and SSR mounting for all 16 charts (10 Stable + 6 Beta). | [Chart Components](Chart-Components) |
 | **Tooltips & `slot="tooltip"`** | `true` | Lazy `<mc-tooltip>`, custom `slot="tooltip"`, and item vs. legend target events. | [Tooltips](Tooltips) |
 | **Loading & Empty States** | `true` | Lazy `<mc-chart-state>` overlay, smooth entry/exit transitions, custom slots, and `mc-state-change`. | [Loading and Empty States](Loading-and-Empty-States) |
 | **Viewport Zoom & Pan** | `false` | Opt-in wheel/drag/brush/slider roaming, custom toolbar slots, and `chart.toggleZoom()`. | [Viewport Zoom and Pan](Viewport-Zoom-and-Pan) |
-| **Item Selection** | `false` | Opt-in single- and multi-select across all 10 charts with pointer, keyboard, and `mc-selection-change`. | [Item Selection](Item-Selection) |
+| **Item Selection** | `false` | Opt-in single- and multi-select across all 16 charts with pointer, keyboard, and `mc-selection-change`. | [Item Selection](Item-Selection) |
 | **CSV Data Export** | `false` | Opt-in RFC 4180 CSV serialization (`toCsv()`, `exportCsv()`) with custom columns and formatters. | [CSV Data Export](CSV-Data-Export) |
-| **Animations & Dynamic Updates** | — | Keyed item-join transitions across all 10 chart types, motion presets, and live streaming. | [Animations and Dynamic Updates](Animations-and-Dynamic-Updates) |
+| **Animations & Dynamic Updates** | — | Keyed item-join transitions across all 16 chart types, motion presets, and live streaming. | [Animations and Dynamic Updates](Animations-and-Dynamic-Updates) |
 | **Themes, Patterns & Labels** | — | 20-color palettes, light/dark appearance, `<mc-def>` patterns/gradients, `<mc-label>`, and `<mc-truncate>`. | [Themes, Patterns and Labels](Themes-Patterns-and-Labels) |
 | **Markers, Events & Accessibility** | — | Reference lines/thresholds, unified `chart.on()` events, W3C ARIA, keyboard roving, and static charts. | [Markers, Events and Accessibility](Markers-Events-and-Accessibility) |
 | **Responsive Sizing** | — | Container measurement, margins, and plot coordinate math. | [AutoSize](AutoSize) |

@@ -1,6 +1,6 @@
 # Internationalization
 
-All ten chart types share a framework-neutral i18n service. Import it from `modern-charts` or `modern-charts/core`, configure application defaults once, and override them for individual charts with `config.i18n`.
+All 16 chart types share a framework-neutral i18n service. Import it from `modern-charts` or `modern-charts/core`, configure application defaults once, and override them for individual charts with `config.i18n`.
 
 Try the [Internationalization Studio guide](https://jingcai86.github.io/modern-charts/#/guide/i18n) for live number, timezone, RTL, and accessibility examples.
 
