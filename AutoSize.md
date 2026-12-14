@@ -2,8 +2,8 @@
 
 `autoSize` controls two things across all 18 chart types:
 
-1. **Dynamic 4-side & Pretext layout (`autoSize: true`)**: observes container resizes (`ResizeObserver`), reserves and releases margins symmetrically on all four sides (`top`, `right`, `bottom`, `left`), and runs a zero-DOM Pretext pre-measurement pass so wrapped multi-row (`top`/`bottom`) and multi-column (`left`/`right`) legends automatically expand or release margins in one pass.
-2. **Frozen layout snapshot (`autoSize: false`)**: locks outer dimensions, all four margin sides, inner plot size, and plot origin (`#frozenLayout`) so container CSS resizes, legend position changes, legend wrapping, legend visibility toggles, titles, view controls, and layer toggles **never move or resize the plot**.
+1. **Dynamic 4-side & Pretext layout (`autoSize: true`)**: observes container resizes (`ResizeObserver`), owns all four margin sides automatically (ignoring user-specified `margin`), and runs a zero-DOM Pretext pre-measurement pass so wrapped multi-row (`top`/`bottom`) and multi-column (`left`/`right`) legends **and** rotated or wrapped Cartesian X-axis tick labels automatically expand or release margins before painting.
+2. **Frozen layout snapshot (`autoSize: false`)**: locks outer dimensions, all four margin sides, inner plot size, and plot origin (`#frozenLayout`) so container CSS resizes, legend position changes, legend wrapping, legend visibility toggles, label overflow changes, titles, view controls, and layer toggles **never move or resize the plot** unless explicit `width`, `height`, or `margin` overrides are supplied.
 
 ---
 
@@ -52,38 +52,62 @@ With `autoSize: true`, narrowing past `456 px` wraps the third legend entry onto
 | Trigger / Change | `autoSize: true` | `autoSize: false` |
 | --- | --- | --- |
 | **Container CSS resize** | `ResizeObserver` re-runs the full pipeline when resolved width or height changes. | Observer disconnected; browser uniformly scales the saved `viewBox` (even after subsequent `setConfig()` redraws). |
-| **Switching `autoSize`** | `false → true` clears `#frozenLayout` and recalculates all 4 sides cleanly. In Studio, stale manual margins clear and sliders + `chart.config` sync to the live resolved margins. | `true → false` snapshots the exact current layout into `#frozenLayout` — zero jump on toggle. |
+| **Switching `autoSize`** | `false → true` clears `#frozenLayout` and recalculates all 4 sides cleanly (ignoring any user `margin`). In Studio, manual margin sliders disable while `autoSize` is on and display the live resolved margins. | `true → false` snapshots the exact current layout into `#frozenLayout` — zero jump on toggle; explicit `margin` now applies. |
 | **`legend.wrap` (`true ↔ false`)** | Pretext pre-measures wrapped rows/columns and refines the legend side's margin in 1 pass, resizing the plot and moving the track. | Skips margin reflow. Wrapping changes only the legend's own height/width — **the legend's anchor and the plot never move**. |
 | **`legend.enabled` / `legend: false` / `legends` layer** | Hiding releases legend margin back to base/axis clearance so the plot grows; showing reserves it again. | Hides or shows the legend in place; margins and plot size stay frozen. |
-| **`legend.position` (`top` / `right` / `bottom` / `left`)** | Releases the old side and reserves the new side outside axes, markers, and titles (including heatmap color legends and multi-series gauges). | Renders the legend at the requested edge inside SVG bounds (with full legible column width when the side's frozen margin wasn't expanded) while keeping the plot/pie completely stationary. |
+| **`legend.position` (twelve perimeter positions)** | Releases the old side and reserves the new side outside axes, markers, and titles (including heatmap color legends and multi-series gauges). Moving between slots on the same side keeps the plot in place. | Renders the legend at the requested edge inside SVG bounds (with full legible column width when the side's frozen margin wasn't expanded) while keeping the plot/pie completely stationary. |
 | **`legend.padding` / `fontSize` / `maxItemWidth` / `align`** | Re-measures via Pretext and adjusts the legend side's margin automatically. | Updates legend styling in place; margins and plot stay frozen. |
+| **Rotated / wrapped X-axis ticks (`labelOverflow`)** | Pretext pre-measures Cartesian X-axis ticks (`__measureAxesOnly`) and expands bottom/top clearance, rotated left/right overhang, `xTitle`, and bottom/top legends (including heatmap color legends) with safe caps (`≤ 48%` height, `≤ 25%` width). Default single-line `truncate` ticks remain unchanged. | Keeps frozen margins unchanged; long wrapped or rotated X ticks can clip unless explicit `margin` overrides are supplied. |
 | **Chart `title`** | Reserves a top outer title band (`getChartTitleBand`) anchored via `getChartTitleY` above top axes and top legends. | Renders or hides the title in place without changing `margin.top` or moving the plot. |
-| **Floating `view.showControls` / `view.slider`** | Reserves `38 px` bottom clearance on edge-filling charts (`tree`, `treemap`, `sankey`, `funnel`) when no bottom axis or bottom legend already covers it. | Toggles controls in place; `margin.bottom` stays frozen. |
-| **Narrow containers (`< 420 px`)** | Compacts default horizontal margins to ≤ `44%` of width and scales `legendInnerClearance` proportionally when no explicit margin is set. | No automatic compaction; frozen margins stay untouched. |
-| **Explicit `width`, `height`, `margin`, or `chart.resize()`** | Explicit overrides always apply; unset sides stay automatic. | **Always apply.** Explicit `width`/`height`/`margin`, `chart.resize()`, and chart-specific plot-space deltas (such as bar `outerLabels.padding`) update the locked box. Removing an explicit margin side restores its frozen `baselineMargin`. |
+| **Floating `view.showControls`** | Reserves `38 px` bottom clearance on edge-filling charts (`tree`, `treemap`, `sankey`, `funnel`) when no bottom axis or bottom legend already covers it. | Toggles controls in place; `margin.bottom` stays frozen. |
+| **Narrow containers (`< 420 px`)** | Compacts default horizontal margins to ≤ `44%` of width and scales `legendInnerClearance` proportionally. | No automatic compaction; frozen margins stay untouched. |
+| **Explicit `width`, `height`, `margin`, or `chart.resize()`** | Explicit `width`/`height` and `chart.resize()` still apply; **`margin` is ignored** because `autoSize` owns all four margin sides. | **Always apply.** Explicit `width`/`height`/`margin`, `chart.resize()`, and chart-specific plot-space deltas (such as bar `outerLabels.padding`) update the locked box. Removing an explicit margin side restores its frozen `baselineMargin`. |
 
 ---
 
-## 3. Decision flow & unified 8-step layout pipeline
+## 3. Rotated & wrapped X-axis ticks · Pretext tick clearance
+
+Long category names using `wrap`, `rotate`, `both`, or `rotate-wrap-truncate` need more vertical (and, when rotated, horizontal) clearance than single-line truncated ticks. With `autoSize: true`, `MCBaseChart` runs a zero-DOM Pretext dry-run across Cartesian X-axis ticks (`__measureAxesOnly = true`) before painting so rotated and multi-line X ticks, `xTitle`, and bottom/top legends (including heatmap color legends) fit inside the SVG with **zero manual `margin`**.
+
+| `autoSize: true` · Tick-aware margins (`0 px` clip) | `autoSize: false` · Frozen `margin.bottom: 34` (clips ticks) |
+| --- | --- |
+| ![Animated comparison on a 520 by 266 bar chart with autoSize enabled cycling through truncate, wrap, rotate -45 degrees, and both, expanding bottom margin from 34 to 63, 126, and 86 px with 0 px clipping.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-ticks-on.gif?v=tick-clearance) | ![Animated comparison on a 520 by 266 bar chart with autoSize disabled keeping bottom margin locked at 34 px and clipping wrapped ticks by 21 px, rotated ticks by 83 px, and rotated-truncated ticks by 43 px.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-ticks-off.gif?v=tick-clearance) |
+
+### Exact 4-strategy geometry (`520 × 266 px` bar chart)
+
+| Overflow strategy (`maxWidth: 82`) | `autoSize: true` (Pretext tick clearance) | `autoSize: false` (Frozen `margin.bottom: 34`) |
+| --- | --- | --- |
+| **`truncate`** (default) | Margins `20/24/34/52` · Plot `444×212` · **0 px clip** (unchanged) | Margins `20/24/34/52` · Plot `444×212` · 0 px clip |
+| **`wrap`** (`maxLines: 3`) | `bottom: 34 → 63` · Plot `444×183` · **0 px clip** | Locked `20/24/34/52` · Plot `444×212` · clipped **20–21 px** |
+| **`rotate`** (`maxRotation: -45`) | `bottom: 34 → 126` · Plot `444×120` · **0 px clip** | Locked `20/24/34/52` · Plot `444×212` · clipped **83 px** |
+| **`both`** (rotate + truncate) | `bottom: 34 → 86` · Plot `444×160` · **0 px clip** | Locked `20/24/34/52` · Plot `444×212` · clipped **43 px** |
+
+- **Top & bottom X-axes**: works for `xScale.position: 'bottom'`, `'top'`, and `'both'`, automatically clearing `xTitle` and bottom/top legends (both categorical legends and heatmap color legends).
+- **Horizontal overhang**: when rotated edge ticks tilt past `x = 0` (`maxRotation < 0`) or `x = innerWidth` (`maxRotation > 0`), `margin.left` / `margin.right` expand automatically so the first and last tick labels stay inside the SVG.
+- **Safe caps**: measured vertical X-axis clearance caps at `48%` of chart height (`32%` per side when `xScale.position: 'both'`), and rotated horizontal overhang caps at `25%` of chart width so the inner plot never collapses on short containers.
+
+---
+
+## 4. Decision flow & unified 8-step layout pipeline
 
 | 1. Dynamic layout vs. frozen snapshot | 2. Unified 4-side & Pretext layout pipeline |
 | --- | --- |
-| ![Decision flow routing container resizes and config updates through autoSize true versus resolveFrozenChartLayout.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-flow-trigger.svg?v=4side-freeze) | ![Eight-step unified layout pipeline with Pretext measurement-only legend pass, 1-pass refinement, frozenLayout snapshot, and track-anchored rendering.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-flow-steps.svg?v=4side-freeze) |
+| ![Decision flow routing container resizes and config updates through autoSize true versus resolveFrozenChartLayout.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-flow-trigger.svg?v=tick-clearance) | ![Eight-step unified layout pipeline with Pretext measurement-only legend and X-axis tick pass, up to 2-pass refinement, frozenLayout snapshot, and track-anchored rendering.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-flow-steps.svg?v=tick-clearance) |
 
 On the first plottable render (and whenever `chart.resize()` is called), `MCBaseChart` runs the full 8-step pipeline and snapshots `{ width, height, margin, baselineMargin, baseMargin, legendInnerClearance, explicitSides }` into `#frozenLayout`:
 
 1. **Resolve outer size** — independent width/height resolution (`config → HTML attr → host → parent → fallback`), rounded and clamped to ≥ `160 × 140`.
-2. **Resolve 4-side margins** — merges chart defaults with explicit `config.margin` and the `margin` attribute, then stacks active Cartesian axes, Pretext-measured outside marker annotations, top outer title band, 4-side legend baseline, floating view controls, and `< 420 px` horizontal compaction.
+2. **Resolve 4-side margins** — starts from chart base defaults when `autoSize: true` (ignoring user `margin`), or merges explicit `config.margin` / `margin` attribute when `autoSize: false`; then stacks active Cartesian axes, Pretext-measured outside marker annotations, top outer title band, 4-side legend baseline, floating view controls, and `< 420 px` horizontal compaction.
 3. **Set `viewBox` & plot origin** — sets `viewBox="0 0 width height"`, translates `rootGroup` by `(margin.left, margin.top)`, and clamps `innerWidth` / `innerHeight` to ≥ `40 px`.
 4. **Build chart model, scales & markers** — runs `prepareContext()` so scales, bars, radii, and markers are ready.
-5. **Pre-render Pretext legend measurement (`autoSize: true` only)** — executes the built-in `legends` layer in measurement-only mode (`__measureLegendOnly = true`, zero DOM writes) to obtain exact wrapped `boxWidth` and `boxHeight`.
-6. **1-pass margin refinement** — passes the measured legend box back into `resolveChartLayout()`. If any margin changed, updates `rootGroup` and `innerWidth`/`innerHeight` and re-runs `prepareContext()` once.
+5. **Pre-render Pretext measurement (`autoSize: true` only)** — runs the built-in `legends` layer (`__measureLegendOnly = true`) and Cartesian `axes` layer (`__measureAxesOnly = true`) in measurement-only mode (zero DOM writes) to obtain exact wrapped legend `boxWidth`/`boxHeight` and rotated/wrapped X-axis tick clearances.
+6. **Margin refinement (≤ 2 pure-JS passes)** — feeds measured legend and X-axis clearances back into `resolveChartLayout()`. If any margin changed, updates `rootGroup` and `innerWidth`/`innerHeight` and rebuilds scales/models; if `innerWidth` also shifted (e.g. side legend or rotated horizontal overhang), runs one final re-check pass so margins and scales converge cleanly.
 7. **Snapshot `#frozenLayout`** — locks the resolved outer size, 4 margins, and `legendInnerClearance` so turning `autoSize` off (or keeping it off) never jumps or drifts.
-8. **Draw layers & direct track-anchored legend** — renders chart layers and anchors the legend directly to its margin track (or inside SVG bounds if margins are frozen).
+8. **Draw layers & direct track-anchored legend** — renders chart layers, positions `xTitle` and legends cleanly outside expanded X-axis ticks, and anchors legends directly to their margin track (or inside SVG bounds if margins are frozen).
 
 ---
 
-## 4. Step-by-step math & legend anchoring rules
+## 5. Step-by-step math & legend anchoring rules
 
 | Auto-resolved geometry (`360 × 320`) | 1-pass convergence, direct anchoring & radial bottleneck |
 | --- | --- |
@@ -109,7 +133,7 @@ On the first plottable render (and whenever `chart.resize()` is called), `MCBase
 
 ---
 
-## 5. Try the examples
+## 6. Try the examples
 
 ### Responsive bar chart (zero hardcoded margins)
 
@@ -189,11 +213,47 @@ On the first plottable render (and whenever `chart.resize()` is called), `MCBase
 </script>
 ```
 
+### Rotated & wrapped X-axis ticks (zero manual margin)
+
+```html
+<div style="width: 520px; height: 266px;">
+  <mc-bar-chart id="dept-spend"></mc-bar-chart>
+</div>
+
+<script type="module">
+  import 'modern-charts/bar';
+
+  const chart = document.querySelector('#dept-spend');
+  // No manual margin needed: autoSize measures rotated/wrapped X-axis ticks with
+  // Pretext and expands bottom/top/side margins automatically.
+  chart.setConfig({
+    autoSize: true,
+    indexBy: 'dept',
+    keys: ['Spend'],
+    data: [
+      { dept: 'Cloud Platform Engineering', Spend: 214 },
+      { dept: 'Applied Machine Learning', Spend: 186 },
+      { dept: 'Security & Compliance Ops', Spend: 129 },
+      { dept: 'Developer Experience Tools', Spend: 158 }
+    ],
+    labels: [
+      {
+        target: 'axis-tick',
+        fontSize: 11,
+        overflow: { strategy: 'rotate', maxWidth: 82, maxRotation: -45 }
+      }
+    ],
+    legend: { enabled: false },
+    animate: false
+  });
+</script>
+```
+
 All **18 charts** support `autoSize: true`, the HTML `auto-size` attribute, and the `chart.autoSize` property. The configuration value takes precedence over the HTML attribute. The library default is `false`. Give the host or its container a measurable CSS width and height.
 
 ---
 
-## 6. How width, height, and margins are resolved
+## 7. How width, height, and margins are resolved
 
 The sizing order applies independently to width and height. The first positive value wins:
 
@@ -212,11 +272,11 @@ innerWidth  = max(40, width  - margin.left - margin.right)
 innerHeight = max(40, height - margin.top  - margin.bottom)
 ```
 
-Use `chart.resolveDimensions()` to inspect the live resolved `width`, `height`, `innerWidth`, `innerHeight`, and all four `margin` sides from application code. In the [live Studio](https://jingcai86.github.io/modern-charts/), Chart Detail pages sync `resolveDimensions().margin` directly into **Attributes & Config** sliders and `chart.config` across `autoSize`, legend, title, and container-resize changes — clearing stale manual margins when `autoSize` is re-enabled and stripping unchanged previewed margins on unrelated markup edits so auto-layout stays live.
+Use `chart.resolveDimensions()` to inspect the live resolved `width`, `height`, `innerWidth`, `innerHeight`, and all four `margin` sides from application code. While `autoSize: true`, user-specified `config.margin` and the HTML `margin` attribute are ignored so computed clearances own all four sides; turn `autoSize` off to supply explicit manual margins. In the [live Studio](https://jingcai86.github.io/modern-charts/), Chart Detail pages disable manual margin sliders while `autoSize` is on and display the live resolved margins directly.
 
 ---
 
-## 7. How each of the 18 charts uses the plot
+## 8. How each of the 18 charts uses the plot
 
 | Chart | Position calculation |
 | --- | --- |

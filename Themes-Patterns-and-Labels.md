@@ -42,15 +42,20 @@ See the [Patterns & Gradients guide](https://jingcai86.github.io/modern-charts/#
 `LabelEngine` uses `@chenglou/pretext` to measure, wrap, and truncate text in pure JavaScript without querying the live DOM.
 
 - **Rendering modes**: `labelMode: 'svg'` (fast vector `<text>`/`<tspan>`) or `'foreignObject'` (HTML pills, borders, and inline SVG icons).
-- **Overflow strategies**: `truncate`, `wrap`, `wrap-truncate`, `rotate`, and `rotate-wrap-truncate` with `maxWidth`, `maxChars`, `maxLines`, `maxRotation`, and automatic full-text tooltips (`enableTooltip: true`).
+- **Overflow strategies**: `truncate`, `wrap`, `wrap-truncate`, `rotate`, `both`, and `rotate-wrap-truncate` with `maxWidth`, `maxChars`, `maxLines`, `maxRotation`, and automatic full-text tooltips (`enableTooltip: true`).
+- **Automatic `autoSize` margin clearance**: When `autoSize: true` is enabled on Cartesian charts, `MCBaseChart` pre-measures rotated and wrapped X-axis ticks via `@chenglou/pretext` (zero DOM writes) and automatically expands bottom/top margins, rotated left/right overhang, `xTitle`, and bottom/top legend clearance (including heatmap color legends) — with safe caps (`≤ 48%` height, `≤ 25%` width) and zero hardcoded `margin`.
+
+| `autoSize: true` · Tick-aware margins (`0 px` clip) | `autoSize: false` · Frozen `margin.bottom: 34` |
+| --- | --- |
+| ![Bar chart with autoSize enabled expanding bottom margin automatically from 34 to 63, 126, and 86 px across truncate, wrap, rotate -45 degrees, and both with 0 px clipping.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-ticks-on.gif?v=tick-clearance) | ![Bar chart with autoSize disabled keeping bottom margin locked at 34 px and clipping wrapped and rotated X-axis ticks.](https://raw.githubusercontent.com/wiki/jingcai86/modern-charts/images/auto-size-ticks-off.gif?v=tick-clearance) |
 
 ```html
-<mc-bar-chart>
+<mc-bar-chart auto-size>
   <mc-label for="data" format="${{value}}M" mode="foreignObject"></mc-label>
-  <mc-truncate for="axis-tick" strategy="wrap-truncate" max-width="80" max-lines="2" enable-tooltip="true"></mc-truncate>
+  <mc-truncate for="axis-tick" strategy="rotate" max-width="82" max-rotation="-45" enable-tooltip="true"></mc-truncate>
 </mc-bar-chart>
 ```
 
-See the [Custom Labels guide](https://jingcai86.github.io/modern-charts/#/guide/custom-labels) and [Label Truncation & Overflow guide](https://jingcai86.github.io/modern-charts/#/guide/truncation).
+See the [Labels & Custom Labels guide](https://jingcai86.github.io/modern-charts/#/guide/labels), [Overflowing Text guide](https://jingcai86.github.io/modern-charts/#/guide/labels/overflow), and [AutoSize reference](AutoSize).
 
 [Home](Home) · [Features](Features) · [Component Architecture](Component-Architecture) · [Studio and Guides](Studio-and-Guides)
